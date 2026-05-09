@@ -9,6 +9,7 @@ import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.example.bandodientu.R;
 import com.example.bandodientu.model.Product;
 
@@ -47,7 +48,9 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
 
         holder.name.setText(p.getName());
         holder.price.setText(p.getPrice() + "đ");
-        holder.img.setImageResource(p.getImage());
+        Glide.with(holder.itemView.getContext())
+                .load(p.getImage()) // p.getImage() lúc này là String (link ảnh)
+                .into(holder.img);
 
         // click item
         holder.itemView.setOnClickListener(v -> {
