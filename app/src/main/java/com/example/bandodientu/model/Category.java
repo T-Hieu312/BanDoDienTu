@@ -7,6 +7,6 @@ import androidx.room.PrimaryKey;
 public class Category {
     @PrimaryKey(autoGenerate = true)
     public int category_id;
-    public String name; // Điện lạnh, Điện tử, Gia dụng...
+    public String name;
+    public String image;
 }
-
