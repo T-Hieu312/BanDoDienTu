@@ -1,25 +1,36 @@
 package com.example.bandodientu.fragment;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.os.CountDownTimer;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.TextView;
 
+import com.example.bandodientu.CategoryProductsActivity;
 import com.example.bandodientu.R;
+import com.example.bandodientu.SearchActivity;
+import com.example.bandodientu.adapter.CategoryAdapter;
 import com.example.bandodientu.adapter.ProductAdapter;
+import com.example.bandodientu.database.AppDatabase;
+import com.example.bandodientu.model.Category;
 import com.example.bandodientu.model.Product;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class HomeFragment extends Fragment {
 
-    RecyclerView rvFlash, rvTop;
+    RecyclerView rvFlash, rvTop, rvCategories;
+    TextView txtHour, txtMinute, txtSecond;
+    CountDownTimer timer;
 
     public HomeFragment() {
         // Required empty public constructor
@@ -33,15 +44,45 @@ public class HomeFragment extends Fragment {
 
         rvFlash = view.findViewById(R.id.rvFlashSale);
         rvTop = view.findViewById(R.id.rvTop);
+        rvCategories = view.findViewById(R.id.rvCategories);
+        
+        txtHour = view.findViewById(R.id.txtHour);
+        txtMinute = view.findViewById(R.id.txtMinute);
+        txtSecond = view.findViewById(R.id.txtSecond);
 
-        List<Product> list = new ArrayList<>();
-//        list.add(new Product("Máy massage mắt", 2229000, R.drawable.sp1));
-//        list.add(new Product("Đôn dài", 1890000, R.drawable.sp2));
+        EditText edtSearch = view.findViewById(R.id.edtSearch);
+        edtSearch.setFocusable(false);
+        edtSearch.setOnClickListener(v -> {
+            startActivity(new Intent(getActivity(), SearchActivity.class));
+        });
+
+        view.findViewById(R.id.txtSeeAllFlash).setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), CategoryProductsActivity.class);
+            intent.putExtra("category_name", "Flash Sale");
+            startActivity(intent);
+        });
+
+        view.findViewById(R.id.txtSeeAllTop).setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), CategoryProductsActivity.class);
+            intent.putExtra("category_name", "Top bán chạy");
+            startActivity(intent);
+        });
+
+        startFlashSaleCountdown();
+
+        AppDatabase db = AppDatabase.getInstance(getContext());
+        List<Product> list = db.shopDao().getAllProducts();
+        List<Category> categories = db.shopDao().getAllCategories();
+
+        // Categories
+        rvCategories.setLayoutManager(new GridLayoutManager(getContext(), 5));
+        rvCategories.setAdapter(new CategoryAdapter(categories));
 
         // Flash sale
         rvFlash.setLayoutManager(
                 new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
-        rvFlash.setAdapter(new ProductAdapter(list));
+        List<Product> flashList = list.size() > 30 ? list.subList(0, 30) : list;
+        rvFlash.setAdapter(new ProductAdapter(flashList));
 
         // Top
         rvTop.setLayoutManager(
@@ -49,5 +90,31 @@ public class HomeFragment extends Fragment {
         rvTop.setAdapter(new ProductAdapter(list));
 
         return view;
+    }
+
+    private void startFlashSaleCountdown() {
+        // Mock: 24h countdown
+        long duration = 24 * 60 * 60 * 1000;
+        timer = new CountDownTimer(duration, 1000) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+                long hours = (millisUntilFinished / (1000 * 60 * 60)) % 24;
+                long minutes = (millisUntilFinished / (1000 * 60)) % 60;
+                long seconds = (millisUntilFinished / 1000) % 60;
+
+                txtHour.setText(String.format("%02d", hours));
+                txtMinute.setText(String.format("%02d", minutes));
+                txtSecond.setText(String.format("%02d", seconds));
+            }
+
+            @Override
+            public void onFinish() {}
+        }.start();
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (timer != null) timer.cancel();
     }
 }

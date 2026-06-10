@@ -1,60 +1,133 @@
 package com.example.bandodientu.adapter;
 
 
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Paint;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.example.bandodientu.EditProductActivity;
+import com.example.bandodientu.ProductDetailActivity;
 import com.example.bandodientu.R;
+import com.example.bandodientu.database.AppDatabase;
 import com.example.bandodientu.model.Product;
+import com.example.bandodientu.util.ProductPriceUtil;
+import com.example.bandodientu.util.ToastUtil;
 
 import java.util.List;
+import java.util.Random;
 
 public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHolder> {
 
-    List<Product> list;
+    private List<Product> list;
+    private boolean isWishlist = false;
+    private boolean isAdminMode = false;
 
     public ProductAdapter(List<Product> list) {
         this.list = list;
     }
 
+    public ProductAdapter(List<Product> list, boolean isWishlist) {
+        this.list = list;
+        this.isWishlist = isWishlist;
+    }
+    
+    public void setAdminMode(boolean adminMode) {
+        this.isAdminMode = adminMode;
+    }
+
     public static class ViewHolder extends RecyclerView.ViewHolder {
         ImageView img;
         TextView name, price;
+        ImageButton btnRemove;
 
         public ViewHolder(View itemView) {
             super(itemView);
             img = itemView.findViewById(R.id.imgProduct);
             name = itemView.findViewById(R.id.txtName);
             price = itemView.findViewById(R.id.txtPrice);
+            btnRemove = itemView.findViewById(R.id.btnRemoveFavorite);
         }
     }
 
+    @NonNull
     @Override
-    public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_product, parent, false);
+                .inflate(R.layout.item_product_card, parent, false);
         return new ViewHolder(view);
     }
 
     @Override
-    public void onBindViewHolder(ViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Product p = list.get(position);
 
         holder.name.setText(p.getName());
-        holder.price.setText(p.getPrice() + "đ");
+
+        // Consistent Dynamic Pricing Logic using Shared Utility
+        ProductPriceUtil.PriceInfo priceInfo = ProductPriceUtil.getPriceInfo(p.getProduct_id(), p.getPrice());
+        
+        TextView txtDiscount = holder.itemView.findViewById(R.id.txtDiscount);
+        TextView txtOldPrice = holder.itemView.findViewById(R.id.txtOldPrice);
+
+        holder.price.setText(priceInfo.formattedCurrentPrice);
+
+        if (priceInfo.isDiscounted) {
+            if (txtDiscount != null) {
+                txtDiscount.setVisibility(View.VISIBLE);
+                txtDiscount.setText("-" + priceInfo.discountPercent + "%");
+            }
+            if (txtOldPrice != null) {
+                txtOldPrice.setVisibility(View.VISIBLE);
+                txtOldPrice.setText(priceInfo.formattedOldPrice);
+                txtOldPrice.setPaintFlags(txtOldPrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+            }
+        } else {
+            if (txtDiscount != null) txtDiscount.setVisibility(View.GONE);
+            if (txtOldPrice != null) txtOldPrice.setVisibility(View.GONE);
+        }
+        
+        if (isWishlist && holder.btnRemove != null) {
+            holder.btnRemove.setVisibility(View.VISIBLE);
+            holder.btnRemove.setOnClickListener(v -> {
+                SharedPreferences pref = v.getContext().getSharedPreferences("USER_INFO", android.content.Context.MODE_PRIVATE);
+                int userId = pref.getInt("user_id", -1);
+                if (userId != -1) {
+                    AppDatabase.getInstance(v.getContext()).shopDao().deleteWishlist(userId, p.getProduct_id());
+                    list.remove(position);
+                    notifyItemRemoved(position);
+                    notifyItemRangeChanged(position, list.size());
+                    ToastUtil.showCustomToast(v.getContext(), "Đã xóa khỏi yêu thích");
+                }
+            });
+        } else if (holder.btnRemove != null) {
+            holder.btnRemove.setVisibility(View.GONE);
+        }
+
         Glide.with(holder.itemView.getContext())
-                .load(p.getImage()) // p.getImage() lúc này là String (link ảnh)
+                .load(p.getImage())
                 .into(holder.img);
 
         // click item
         holder.itemView.setOnClickListener(v -> {
-            // xử lý click
+            if (isAdminMode) {
+                Intent intent = new Intent(v.getContext(), EditProductActivity.class);
+                intent.putExtra("product_id", p.getProduct_id());
+                v.getContext().startActivity(intent);
+            } else {
+                Intent intent = new Intent(v.getContext(), ProductDetailActivity.class);
+                intent.putExtra("product_id", p.getProduct_id());
+                v.getContext().startActivity(intent);
+            }
         });
     }
 

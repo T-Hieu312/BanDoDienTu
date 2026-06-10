@@ -1,11 +1,17 @@
 package com.example.bandodientu;
 
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import com.example.bandodientu.fragment.CartFragment;
+import com.example.bandodientu.fragment.CategoryFragment;
 import com.example.bandodientu.fragment.HomeFragment;
+import com.example.bandodientu.fragment.ProfileFragment;
+import com.example.bandodientu.fragment.WishlistFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
@@ -15,6 +21,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_main);
 
         bottomNav = findViewById(R.id.bottomNav);
@@ -30,10 +37,14 @@ public class MainActivity extends AppCompatActivity {
 
             if (itemId == R.id.home) {
                 fragment = new HomeFragment();
+            } else if (itemId == R.id.category) {
+                fragment = new CategoryFragment();
+            } else if (itemId == R.id.favorite) {
+                fragment = new WishlistFragment();
             } else if (itemId == R.id.cart) {
-                // fragment = new CartFragment();
+                fragment = new CartFragment();
             } else if (itemId == R.id.profile) {
-                // fragment = new ProfileFragment();
+                fragment = new ProfileFragment();
             }
 
             return loadFragment(fragment);
