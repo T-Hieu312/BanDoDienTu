@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- HEADER -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#003399"
+            android:paddingTop="60dp"
+            android:paddingBottom="20dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp">
+
+            <ImageView
+                android:id="@+id/imgUserAvatar"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:src="@android:drawable/ic_menu_myplaces"
+                app:tint="#FFFFFF"/>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@id/imgUserAvatar"
+                android:layout_marginStart="15dp"
+                android:orientation="vertical"
+                android:layout_centerVertical="true">
+
+                <TextView
+                    android:id="@+id/txtProfileName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Chào mừng bạn!"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/txtProfileEmail"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Theo dõi đơn hàng &amp; nhận ưu đãi độc quyền"
+                    android:textColor="#CCCCCC"
+                    android:textSize="12sp"/>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/imgUserAvatar"
+                android:layout_marginTop="20dp"
+                android:text="Đăng nhập / Đăng ký →"
+                android:backgroundTint="#F0F0F1"
+                android:textColor="#333333"
+                android:textAllCaps="false"/>
+        </RelativeLayout>
+
+        <!-- MY ORDERS -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="15dp"
+            android:background="#FFFFFF"
+            android:layout_marginTop="10dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Đơn hàng của tôi"
+                    android:textColor="#333333"
+                    android:textStyle="bold"
+                    android:textSize="16sp"/>
+                <TextView
+                    android:id="@+id/txtViewOrderHistory"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:text="Xem lịch sử mua hàng >"
+                    android:textColor="#0066FF"
+                    android:textSize="12sp"
+                    android:clickable="true"
+                    android:focusable="true"/>
+            </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="20dp"
+                android:baselineAligned="false">
+
+                <RelativeLayout
+                    android:id="@+id/btnPending"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical">
+                        <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@android:drawable/ic_menu_agenda" app:tint="#FFA500"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chờ\nxác nhận" android:textColor="#333333" android:textSize="10sp" android:gravity="center" android:layout_marginTop="5dp"/>
+                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/badgePending"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginEnd="15dp"
+                        android:background="@android:drawable/btn_default"
+                        android:backgroundTint="#FF0000"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textColor="#FFFFFF"
+                        android:textSize="9sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/btnProcessing"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical">
+                        <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@android:drawable/ic_menu_save" app:tint="#0066FF"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chờ\nlấy hàng" android:textColor="#333333" android:textSize="10sp" android:gravity="center" android:layout_marginTop="5dp"/>
+                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/badgeProcessing"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginEnd="15dp"
+                        android:background="@android:drawable/btn_default"
+                        android:backgroundTint="#FF0000"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textColor="#FFFFFF"
+                        android:textSize="9sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/btnShipping"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical">
+                        <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@android:drawable/ic_menu_send" app:tint="#00FF00"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chờ\ngiao hàng" android:textColor="#333333" android:textSize="10sp" android:gravity="center" android:layout_marginTop="5dp"/>
+                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/badgeShipping"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginEnd="15dp"
+                        android:background="@android:drawable/btn_default"
+                        android:backgroundTint="#FF0000"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textColor="#FFFFFF"
+                        android:textSize="9sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/btnRate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical">
+                        <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@android:drawable/btn_star_big_on" app:tint="#FFD700"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Đánh\ngiá" android:textColor="#333333" android:textSize="10sp" android:gravity="center" android:layout_marginTop="5dp"/>
+                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/badgeRate"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginEnd="15dp"
+                        android:background="@android:drawable/btn_default"
+                        android:backgroundTint="#FF0000"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textColor="#FFFFFF"
+                        android:textSize="9sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </RelativeLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ADMIN PANEL -->
+        <LinearLayout
+            android:id="@+id/btnAdminPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="15dp"
+            android:background="#FFFFFF"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone"
+            android:foreground="?android:attr/selectableItemBackground">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_edit" app:tint="#003399"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Quản trị viên (Admin)" android:textColor="#003399" android:textStyle="bold" android:layout_marginStart="15dp"/>
+            <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@android:drawable/ic_media_next" app:tint="#003399"/>
+        </LinearLayout>
+
+        <!-- WALLET -->
+        <LinearLayout
+            android:id="@+id/btnWallet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="15dp"
+            android:background="#FFFFFF"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_manage" app:tint="#FF4D4D"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Ví của bạn" android:textColor="#333333" android:layout_marginStart="15dp"/>
+            <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@android:drawable/ic_media_next" app:tint="#999999"/>
+        </LinearLayout>
+
+        <!-- SUPPORT -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="10dp">
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="HỖ TRỢ MUA SẮM" android:textColor="#999999" android:padding="15dp" android:textSize="12sp" android:textStyle="bold"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="#FFFFFF">
+                <!-- Hướng dẫn mua online -->
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
+                    <ImageView android:id="@+id/ic1" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_search" app:tint="#0066FF"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toEndOf="@id/ic1" android:layout_marginStart="15dp" android:text="Hướng dẫn mua online" android:textColor="#333333"/>
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:src="@android:drawable/ic_media_next" app:tint="#999999"/>
+                </RelativeLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginStart="50dp"/>
+
+                <!-- Phương thức thanh toán -->
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
+                    <ImageView android:id="@+id/ic2" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_view" app:tint="#0066FF"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toEndOf="@id/ic2" android:layout_marginStart="15dp" android:text="Phương thức thanh toán" android:textColor="#333333"/>
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:src="@android:drawable/ic_media_next" app:tint="#999999"/>
+                </RelativeLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginStart="50dp"/>
+
+                <!-- Thông tin chuyển khoản -->
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
+                    <ImageView android:id="@+id/ic3" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_agenda" app:tint="#0066FF"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toEndOf="@id/ic3" android:layout_marginStart="15dp" android:text="Thông tin chuyển khoản" android:textColor="#333333"/>
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:src="@android:drawable/ic_media_next" app:tint="#999999"/>
+                </RelativeLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginStart="50dp"/>
+
+                <!-- Đổi trả, bảo hành -->
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
+                    <ImageView android:id="@+id/ic4" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_dialog_info" app:tint="#0066FF"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toEndOf="@id/ic4" android:layout_marginStart="15dp" android:text="Đổi trả, bảo hành" android:textColor="#333333"/>
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:src="@android:drawable/ic_media_next" app:tint="#999999"/>
+                </RelativeLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginStart="50dp"/>
+
+                <!-- Giao hàng, lắp đặt -->
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
+                    <ImageView android:id="@+id/ic5" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_send" app:tint="#0066FF"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toEndOf="@id/ic5" android:layout_marginStart="15dp" android:text="Giao hàng, lắp đặt" android:textColor="#333333"/>
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:src="@android:drawable/ic_media_next" app:tint="#999999"/>
+                </RelativeLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- POLICY -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="10dp">
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CHÍNH SÁCH" android:textColor="#999999" android:padding="15dp" android:textSize="12sp" android:textStyle="bold"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="#FFFFFF">
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
+                    <ImageView android:id="@+id/ic_policy" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_info_details" app:tint="#0066FF"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toEndOf="@id/ic_policy" android:layout_marginStart="15dp" android:text="Điều khoản sử dụng" android:textColor="#333333"/>
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:src="@android:drawable/ic_media_next" app:tint="#999999"/>
+                </RelativeLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- FOOTER INFO -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="20dp"
+            android:text="© 2026 Công ty TNHH LHH\nGPĐKKD: 0302309845 - Sở KH &amp; ĐT TP.HCM\n090 8950 3636 - Lhh@dienmayLHH.com.vn"
+            android:textColor="#999999"
+            android:textSize="10sp"
+            android:gravity="center"/>
+
+    </LinearLayout>
+</ScrollView>
