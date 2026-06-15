@@ -17,7 +17,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private EditText edtEmail, edtPassword;
     private Button btnLogin;
-    private TextView txtRegister;
+    private TextView txtRegister, txtSkip;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,6 +28,7 @@ public class LoginActivity extends AppCompatActivity {
         edtPassword = findViewById(R.id.edtPassword);
         btnLogin = findViewById(R.id.btnLogin);
         txtRegister = findViewById(R.id.txtRegister);
+        txtSkip = findViewById(R.id.txtSkip);
 
         btnLogin.setOnClickListener(v -> {
             String email = edtEmail.getText().toString().trim();
@@ -59,6 +60,12 @@ public class LoginActivity extends AppCompatActivity {
 
         txtRegister.setOnClickListener(v -> {
             startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
+        });
+
+        txtSkip.setOnClickListener(v -> {
+            // Chuyển thẳng vào MainActivity với tư cách khách (không lưu session)
+            startActivity(new Intent(LoginActivity.this, MainActivity.class));
+            finish();
         });
     }
 }

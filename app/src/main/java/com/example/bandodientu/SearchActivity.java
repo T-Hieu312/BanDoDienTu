@@ -1,22 +1,5 @@
 package com.example.bandodientu;
 
-import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.view.View;
-import android.widget.EditText;
-import android.widget.TextView;
-
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
-import com.example.bandodientu.adapter.ProductAdapter;
-import com.example.bandodientu.database.AppDatabase;
-import com.example.bandodientu.model.Product;
-
-import java.util.List;
-
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.Editable;
@@ -38,7 +21,6 @@ import com.example.bandodientu.database.AppDatabase;
 import com.example.bandodientu.model.Product;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -58,6 +40,12 @@ public class SearchActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search);
 
+        initViews();
+        setupListeners();
+        loadSearchHistory();
+    }
+
+    private void initViews() {
         edtSearch = findViewById(R.id.edtSearch);
         rvResults = findViewById(R.id.rvResults);
         rvHistory = findViewById(R.id.rvHistory);
@@ -65,19 +53,20 @@ public class SearchActivity extends AppCompatActivity {
         layoutHistory = findViewById(R.id.layoutHistory);
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+    }
 
-        loadSearchHistory();
-
+    private void setupListeners() {
         edtSearch.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (s.toString().trim().isEmpty()) {
+                String query = s.toString().trim();
+                if (query.isEmpty()) {
                     showHistory();
                 } else {
-                    performSearch(s.toString());
+                    performSearch(query);
                 }
             }
 
@@ -134,16 +123,20 @@ public class SearchActivity extends AppCompatActivity {
             return;
         }
 
-        List<Product> results = AppDatabase.getInstance(this).shopDao().searchProducts(query);
-        if (results == null || results.isEmpty()) {
-            rvResults.setVisibility(View.GONE);
-            txtNoResult.setVisibility(View.VISIBLE);
-        } else {
-            txtNoResult.setVisibility(View.GONE);
-            rvResults.setVisibility(View.VISIBLE);
-            adapter = new ProductAdapter(results);
-            rvResults.setLayoutManager(new GridLayoutManager(this, 2));
-            rvResults.setAdapter(adapter);
-        }
+        new Thread(() -> {
+            List<Product> results = AppDatabase.getInstance(this).shopDao().searchProducts(query);
+            runOnUiThread(() -> {
+                if (results == null || results.isEmpty()) {
+                    rvResults.setVisibility(View.GONE);
+                    txtNoResult.setVisibility(View.VISIBLE);
+                } else {
+                    txtNoResult.setVisibility(View.GONE);
+                    rvResults.setVisibility(View.VISIBLE);
+                    adapter = new ProductAdapter(results);
+                    rvResults.setLayoutManager(new GridLayoutManager(this, 2));
+                    rvResults.setAdapter(adapter);
+                }
+            });
+        }).start();
     }
 }

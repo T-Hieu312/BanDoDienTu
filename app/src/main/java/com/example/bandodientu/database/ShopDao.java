@@ -1,8 +1,10 @@
 package com.example.bandodientu.database;
 
 import androidx.room.Dao;
+import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
+import androidx.room.Update;
 
 import com.example.bandodientu.model.Category;
 import com.example.bandodientu.model.Order;
@@ -25,27 +27,37 @@ public interface ShopDao {
     @Insert
     void insertProduct(Product product);
 
-    @androidx.room.Update
+    @Update
     void updateProduct(Product product);
 
-    @androidx.room.Delete
+    @Delete
     void deleteProduct(Product product);
 
     @Insert
     void insertProducts(List<Product> products);
 
+    // === CHỨC NĂNG DANH MỤC ===
     @Query("SELECT * FROM Categories")
     List<Category> getAllCategories();
 
     @Insert
     void insertCategories(List<Category> categories);
 
+    @Insert
+    void insertCategory(Category category);
+
+    @Update
+    void updateCategory(Category category);
+
+    @Delete
+    void deleteCategory(Category category);
+
     @Query("SELECT * FROM Products")
     List<Product> getAllProducts();
 
     // === CHỨC NĂNG KHÁCH HÀNG & TÀI KHOẢN ===
     @Query("SELECT * FROM Users")
-    List<User> getAllUsers(); // Quản lý khách hàng (Cho Admin)
+    List<User> getAllUsers();
 
     @Query("SELECT * FROM Users WHERE email = :email AND password = :password LIMIT 1")
     User login(String email, String password);
@@ -53,8 +65,10 @@ public interface ShopDao {
     @Insert
     void insertUser(User user);
 
+    @Delete
+    void deleteUser(User user);
+
     // === CHỨC NĂNG GIỎ HÀNG ===
-    // Lấy giỏ hàng hiện tại của user (status = 0)
     @Query("SELECT * FROM Orders WHERE user_id = :userId AND status = 0 LIMIT 1")
     Order getCurrentCart(int userId);
 
@@ -67,13 +81,13 @@ public interface ShopDao {
     @Query("SELECT * FROM OrderDetails WHERE order_id = :orderId")
     List<OrderDetail> getOrderDetails(int orderId);
 
-    @androidx.room.Update
+    @Update
     void updateOrderDetail(OrderDetail detail);
 
-    @androidx.room.Delete
+    @Delete
     void deleteOrderDetail(OrderDetail detail);
 
-    @androidx.room.Update
+    @Update
     void updateOrder(Order order);
 
     @Query("SELECT * FROM Orders WHERE user_id = :userId AND status >= 1 ORDER BY order_id DESC")

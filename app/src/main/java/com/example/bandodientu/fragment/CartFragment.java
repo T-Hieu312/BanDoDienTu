@@ -13,7 +13,6 @@ import android.view.WindowManager;
 import android.content.Intent;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -25,16 +24,17 @@ import com.example.bandodientu.adapter.CartAdapter;
 import com.example.bandodientu.database.AppDatabase;
 import com.example.bandodientu.model.Order;
 import com.example.bandodientu.model.OrderDetail;
+import com.example.bandodientu.util.ToastUtil;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.ArrayList;
 import java.util.List;
-import com.example.bandodientu.util.ToastUtil;
 
 public class CartFragment extends Fragment {
 
     private RecyclerView rvCart;
     private TextView txtTotal;
-    private Button btnCheckout;
+    private Button btnCheckout, btnShopNow;
     private List<OrderDetail> list = new ArrayList<>();
     private CartAdapter adapter;
     private Order currentOrder;
@@ -50,10 +50,9 @@ public class CartFragment extends Fragment {
         rvCart = view.findViewById(R.id.rvCart);
         txtTotal = view.findViewById(R.id.txtTotal);
         btnCheckout = view.findViewById(R.id.btnCheckout);
+        btnShopNow = view.findViewById(R.id.btnShopNow);
 
         loadCart();
-        
-        // Handle visibility toggle based on cart status
         updateCartVisibility(view);
 
         btnCheckout.setOnClickListener(v -> {
@@ -64,6 +63,18 @@ public class CartFragment extends Fragment {
                 ToastUtil.showCustomToast(getContext(), "Giỏ hàng trống");
             }
         });
+
+        if (btnShopNow != null) {
+            btnShopNow.setOnClickListener(v -> {
+                // Quay lại tab trang chủ trên Bottom Navigation của MainActivity
+                if (getActivity() != null) {
+                    BottomNavigationView nav = getActivity().findViewById(R.id.bottomNav);
+                    if (nav != null) {
+                        nav.setSelectedItemId(R.id.home);
+                    }
+                }
+            });
+        }
 
         return view;
     }
@@ -76,7 +87,6 @@ public class CartFragment extends Fragment {
         if (list.isEmpty()) {
             if (scrollEmpty != null) scrollEmpty.setVisibility(View.VISIBLE);
             if (layoutContent != null) layoutContent.setVisibility(View.GONE);
-            // Change status bar to blue if empty (optional, matching user's blue theme preference)
         } else {
             if (scrollEmpty != null) scrollEmpty.setVisibility(View.GONE);
             if (layoutContent != null) layoutContent.setVisibility(View.VISIBLE);
@@ -88,17 +98,15 @@ public class CartFragment extends Fragment {
         super.onResume();
         loadCart();
         updateCartVisibility(getView());
+        updateStatusBar();
+    }
+
+    private void updateStatusBar() {
         if (getActivity() != null && getActivity().getWindow() != null) {
             Window window = getActivity().getWindow();
             window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            window.setStatusBarColor(Color.parseColor("#003399"));
             
-            // Set status bar based on state
-            if (list.isEmpty()) {
-                window.setStatusBarColor(Color.BLACK); // Empty cart is dark
-            } else {
-                window.setStatusBarColor(Color.parseColor("#003399")); // Active cart is blue
-            }
-
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 View decorView = window.getDecorView();
                 int flags = decorView.getSystemUiVisibility();
@@ -129,6 +137,7 @@ public class CartFragment extends Fragment {
 
     private void updateTotalUI() {
         txtTotal.setText(String.format("%,.0f₫", calculateTotal()));
+        updateCartVisibility(getView());
     }
 
     private double calculateTotal() {
