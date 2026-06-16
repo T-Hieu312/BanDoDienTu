@@ -59,11 +59,17 @@ public interface ShopDao {
     @Query("SELECT * FROM Users")
     List<User> getAllUsers();
 
+    @Query("SELECT * FROM Users WHERE user_id = :id LIMIT 1")
+    User getUserById(int id);
+
     @Query("SELECT * FROM Users WHERE email = :email AND password = :password LIMIT 1")
     User login(String email, String password);
 
     @Insert
     void insertUser(User user);
+
+    @Update
+    void updateUser(User user);
 
     @Delete
     void deleteUser(User user);
@@ -123,4 +129,8 @@ public interface ShopDao {
 
     @Query("SELECT p.* FROM Products p INNER JOIN Wishlist w ON p.product_id = w.productId WHERE w.userId = :userId")
     List<Product> getWishlistProducts(int userId);
+
+    // === THỐNG KÊ (NEW) ===
+    @Query("SELECT p.* FROM Products p INNER JOIN OrderDetails od ON p.product_id = od.product_id INNER JOIN Orders o ON od.order_id = o.order_id WHERE o.status = 3 GROUP BY p.product_id ORDER BY SUM(od.quantity) DESC LIMIT 5")
+    List<Product> getTopSellingProducts();
 }

@@ -229,6 +229,31 @@
             </LinearLayout>
         </LinearLayout>
 
+        <!-- ACCOUNT SETTINGS -->
+        <LinearLayout
+            android:id="@+id/layoutAccountSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="10dp"
+            android:background="#FFFFFF">
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="TÀI KHOẢN CỦA TÔI" android:textColor="#999999" android:padding="15dp" android:textSize="12sp" android:textStyle="bold"/>
+
+            <RelativeLayout android:id="@+id/btnEditProfile" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+                <ImageView android:id="@+id/icEdit" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_edit" app:tint="#003399"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toEndOf="@id/icEdit" android:layout_marginStart="15dp" android:text="Cập nhật thông tin" android:textColor="#333333"/>
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:src="@android:drawable/ic_media_next" app:tint="#999999"/>
+            </RelativeLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginStart="50dp"/>
+
+            <RelativeLayout android:id="@+id/btnChangePassword" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+                <ImageView android:id="@+id/icLock" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_lock_lock" app:tint="#003399"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toEndOf="@id/icLock" android:layout_marginStart="15dp" android:text="Đổi mật khẩu" android:textColor="#333333"/>
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:src="@android:drawable/ic_media_next" app:tint="#999999"/>
+            </RelativeLayout>
+        </LinearLayout>
+
         <!-- ADMIN PANEL -->
         <LinearLayout
             android:id="@+id/btnAdminPanel"
@@ -276,42 +301,37 @@
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="HỖ TRỢ MUA SẮM" android:textColor="#999999" android:padding="15dp" android:textSize="12sp" android:textStyle="bold"/>
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="#FFFFFF">
-                <!-- Hướng dẫn mua online -->
-                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
+                <RelativeLayout android:id="@+id/layoutGuide" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
                     <ImageView android:id="@+id/ic1" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_search" app:tint="#0066FF"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toEndOf="@id/ic1" android:layout_marginStart="15dp" android:text="Hướng dẫn mua online" android:textColor="#333333"/>
                     <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:src="@android:drawable/ic_media_next" app:tint="#999999"/>
                 </RelativeLayout>
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginStart="50dp"/>
 
-                <!-- Phương thức thanh toán -->
-                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
+                <RelativeLayout android:id="@+id/layoutPayment" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
                     <ImageView android:id="@+id/ic2" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_view" app:tint="#0066FF"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toEndOf="@id/ic2" android:layout_marginStart="15dp" android:text="Phương thức thanh toán" android:textColor="#333333"/>
                     <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:src="@android:drawable/ic_media_next" app:tint="#999999"/>
                 </RelativeLayout>
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginStart="50dp"/>
 
-                <!-- Thông tin chuyển khoản -->
-                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
+                <RelativeLayout android:id="@+id/layoutBank" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
                     <ImageView android:id="@+id/ic3" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_agenda" app:tint="#0066FF"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toEndOf="@id/ic3" android:layout_marginStart="15dp" android:text="Thông tin chuyển khoản" android:textColor="#333333"/>
                     <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:src="@android:drawable/ic_media_next" app:tint="#999999"/>
                 </RelativeLayout>
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginStart="50dp"/>
 
-                <!-- Đổi trả, bảo hành -->
-                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
+                <RelativeLayout android:id="@+id/layoutReturn" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
                     <ImageView android:id="@+id/ic4" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_dialog_info" app:tint="#0066FF"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toEndOf="@id/ic4" android:layout_marginStart="15dp" android:text="Đổi trả, bảo hành" android:textColor="#333333"/>
                     <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:src="@android:drawable/ic_media_next" app:tint="#999999"/>
                 </RelativeLayout>
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginStart="50dp"/>
 
-                <!-- Giao hàng, lắp đặt -->
-                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
+                <RelativeLayout android:id="@+id/layoutHotline" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
                     <ImageView android:id="@+id/ic5" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_send" app:tint="#0066FF"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toEndOf="@id/ic5" android:layout_marginStart="15dp" android:text="Giao hàng, lắp đặt" android:textColor="#333333"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toEndOf="@id/ic5" android:layout_marginStart="15dp" android:text="Liên hệ Hotline: 090 8950 3636" android:textColor="#333333"/>
                     <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:src="@android:drawable/ic_media_next" app:tint="#999999"/>
                 </RelativeLayout>
             </LinearLayout>
@@ -327,7 +347,7 @@
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CHÍNH SÁCH" android:textColor="#999999" android:padding="15dp" android:textSize="12sp" android:textStyle="bold"/>
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="#FFFFFF">
-                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
+                <RelativeLayout android:id="@+id/layoutPolicy" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp">
                     <ImageView android:id="@+id/ic_policy" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_info_details" app:tint="#0066FF"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toEndOf="@id/ic_policy" android:layout_marginStart="15dp" android:text="Điều khoản sử dụng" android:textColor="#333333"/>
                     <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:src="@android:drawable/ic_media_next" app:tint="#999999"/>

@@ -15,6 +15,8 @@ import com.example.bandodientu.database.AppDatabase;
 import com.example.bandodientu.model.Product;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 public class CategoryProductsActivity extends AppCompatActivity {
@@ -22,6 +24,7 @@ public class CategoryProductsActivity extends AppCompatActivity {
     private RecyclerView rvProducts;
     private ProductAdapter adapter;
     private List<Product> fullList = new ArrayList<>();
+    private List<Product> displayedList = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,14 +39,19 @@ public class CategoryProductsActivity extends AppCompatActivity {
 
         rvProducts = findViewById(R.id.rvProducts);
         
-        if (categoryId == -1) {
-            fullList = AppDatabase.getInstance(this).shopDao().getAllProducts();
-        } else {
-            fullList = AppDatabase.getInstance(this).shopDao().getProductsByCategory(categoryId);
-        }
+        // Fetch data
+        new Thread(() -> {
+            AppDatabase db = AppDatabase.getInstance(this);
+            if (categoryId == -1) {
+                fullList = db.shopDao().getAllProducts();
+            } else {
+                fullList = db.shopDao().getProductsByCategory(categoryId);
+            }
+            displayedList = new ArrayList<>(fullList);
+            runOnUiThread(() -> updateList(displayedList));
+        }).start();
 
-        updateList(fullList);
-
+        // Search logic
         edtSearch.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -57,22 +65,36 @@ public class CategoryProductsActivity extends AppCompatActivity {
             public void afterTextChanged(Editable s) {}
         });
 
+        // Sort logic
+        findViewById(R.id.btnSortPriceAsc).setOnClickListener(v -> sortProducts(true));
+        findViewById(R.id.btnSortPriceDesc).setOnClickListener(v -> sortProducts(false));
+
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
     }
 
     private void filterProducts(String query) {
+        displayedList.clear();
         if (query.trim().isEmpty()) {
-            updateList(fullList);
-            return;
-        }
-        
-        List<Product> filtered = new ArrayList<>();
-        for (Product p : fullList) {
-            if (p.getName().toLowerCase().contains(query.toLowerCase())) {
-                filtered.add(p);
+            displayedList.addAll(fullList);
+        } else {
+            for (Product p : fullList) {
+                if (p.getName().toLowerCase().contains(query.toLowerCase())) {
+                    displayedList.add(p);
+                }
             }
         }
-        updateList(filtered);
+        updateList(displayedList);
+    }
+
+    private void sortProducts(boolean asc) {
+        if (displayedList == null || displayedList.isEmpty()) return;
+        
+        Collections.sort(displayedList, (p1, p2) -> {
+            if (asc) return Integer.compare(p1.getPrice(), p2.getPrice());
+            else return Integer.compare(p2.getPrice(), p1.getPrice());
+        });
+        
+        updateList(displayedList);
     }
 
     private void updateList(List<Product> list) {

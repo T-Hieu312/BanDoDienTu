@@ -47,21 +47,38 @@ public class AdminActivity extends AppCompatActivity {
         loadData();
     }
 
-    private void loadData() {
-        AppDatabase db = AppDatabase.getInstance(this);
-        List<Order> deliveredOrders = db.shopDao().getOrdersByStatusForAdmin(3);
-        double total = 0;
-        for (Order o : deliveredOrders) total += o.total_amount;
-        txtRevenue.setText(String.format("%,.0f₫", total));
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadData();
+    }
 
-        loadOrders();
+    private void loadData() {
+        new Thread(() -> {
+            AppDatabase db = AppDatabase.getInstance(this);
+            // Lấy doanh thu từ các đơn hàng đã giao (status = 3)
+            List<Order> deliveredOrders = db.shopDao().getOrdersByStatusForAdmin(3);
+            double total = 0;
+            for (Order o : deliveredOrders) total += o.total_amount;
+            
+            final double finalTotal = total;
+            runOnUiThread(() -> {
+                txtRevenue.setText(String.format("%,.0f₫", finalTotal));
+                loadOrders();
+            });
+        }).start();
     }
 
     private void loadOrders() {
-        AppDatabase db = AppDatabase.getInstance(this);
-        List<Order> activeOrders = db.shopDao().getAllPaidOrders();
-        AdminOrderAdapter adapter = new AdminOrderAdapter(activeOrders, this::loadData);
-        rvOrders.setLayoutManager(new LinearLayoutManager(this));
-        rvOrders.setAdapter(adapter);
+        new Thread(() -> {
+            AppDatabase db = AppDatabase.getInstance(this);
+            List<Order> activeOrders = db.shopDao().getAllPaidOrders();
+            
+            runOnUiThread(() -> {
+                AdminOrderAdapter adapter = new AdminOrderAdapter(activeOrders, this::loadData);
+                rvOrders.setLayoutManager(new LinearLayoutManager(this));
+                rvOrders.setAdapter(adapter);
+            });
+        }).start();
     }
 }
