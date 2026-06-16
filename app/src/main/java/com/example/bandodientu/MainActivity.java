@@ -1,7 +1,6 @@
 package com.example.bandodientu;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -28,7 +27,7 @@ public class MainActivity extends AppCompatActivity {
 
         // Hiển thị HomeFragment mặc định khi mới vào app
         if (savedInstanceState == null) {
-            loadFragment(new HomeFragment());
+            handleIntent(getIntent());
         }
 
         bottomNav.setOnItemSelectedListener(item -> {
@@ -49,6 +48,22 @@ public class MainActivity extends AppCompatActivity {
 
             return loadFragment(fragment);
         });
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleIntent(intent);
+    }
+
+    private void handleIntent(Intent intent) {
+        if (intent != null && intent.getBooleanExtra("open_cart", false)) {
+            bottomNav.setSelectedItemId(R.id.cart);
+        } else {
+            loadFragment(new HomeFragment());
+            bottomNav.setSelectedItemId(R.id.home);
+        }
     }
 
     private boolean loadFragment(Fragment fragment) {

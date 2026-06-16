@@ -115,18 +115,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
-                android:text="Danh mục ID (1-5)"
+                android:text="Danh mục"
                 android:textColor="#666666" />
-            <EditText
-                android:id="@+id/edtCategoryId"
+
+            <Spinner
+                android:id="@+id/spnCategory"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="50dp"
                 android:layout_marginTop="8dp"
-                android:hint="1"
-                android:inputType="number"
-                android:background="@android:drawable/editbox_background"
-                android:padding="10dp"
-                android:textSize="14sp" />
+                android:background="@android:drawable/btn_dropdown" />
 
             <Button
                 android:id="@+id/btnSave"

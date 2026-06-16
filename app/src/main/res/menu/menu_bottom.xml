@@ -2,7 +2,7 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/home"
-        android:icon="@android:drawable/ic_menu_today"
+        android:icon="@android:drawable/ic_menu_view"
         android:title="Trang chủ" />
     <item
         android:id="@+id/category"
@@ -14,7 +14,7 @@
         android:title="Yêu thích" />
     <item
         android:id="@+id/cart"
-        android:icon="@android:drawable/ic_menu_send"
+        android:icon="@drawable/ic_shopping_cart"
         android:title="Giỏ hàng" />
     <item
         android:id="@+id/profile"

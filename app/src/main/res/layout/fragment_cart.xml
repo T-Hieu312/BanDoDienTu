@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#ffffff"
+    android:background="#f5f5f5"
     android:orientation="vertical">
 
     <RelativeLayout
@@ -24,7 +24,6 @@
             android:textStyle="bold" />
     </RelativeLayout>
 
-    <!-- Main Content Area -->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -39,111 +38,47 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="30dp">
 
-                <LinearLayout
-                    android:id="@+id/layoutEmptyCart"
-                    android:layout_width="match_parent"
+                <ImageView
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:src="@android:drawable/ic_menu_search"
+                    app:tint="#CCCCCC" />
+
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="30dp">
+                    android:layout_marginTop="20dp"
+                    android:text="Giỏ hàng của bạn đang trống"
+                    android:textColor="#333333"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
-                    <ImageView
-                        android:layout_width="80dp"
-                        android:layout_height="80dp"
-                        android:src="@android:drawable/ic_menu_search"
-                        app:tint="#444444" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="15dp"
-                        android:text="Giỏ hàng trống"
-                        android:textColor="#FFFFFF"
-                        android:textSize="20sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="Hãy thêm sản phẩm vào giỏ hàng để mua sắm"
-                        android:textColor="#999999"
-                        android:textSize="14sp" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="30dp"
-                        android:orientation="horizontal"
-                        android:weightSum="3">
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="center"
-                            android:orientation="vertical">
-                            <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@android:drawable/ic_menu_send" app:tint="#4D88FF"/>
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Miễn phí\nvận chuyển" android:textColor="#999999" android:textSize="10sp" android:gravity="center" android:layout_marginTop="5dp"/>
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="center"
-                            android:orientation="vertical">
-                            <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@android:drawable/btn_star_big_on" app:tint="#4D88FF"/>
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hàng\nchính hãng" android:textColor="#999999" android:textSize="10sp" android:gravity="center" android:layout_marginTop="5dp"/>
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="center"
-                            android:orientation="vertical">
-                            <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@android:drawable/ic_menu_search" app:tint="#4D88FF"/>
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Đổi trả\ndễ dàng" android:textColor="#999999" android:textSize="10sp" android:gravity="center" android:layout_marginTop="5dp"/>
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="30dp"
-                        android:text="Xem lịch sử mua hàng >"
-                        android:textColor="#4D88FF"
-                        android:textSize="14sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="15dp">
+                    android:layout_marginTop="10dp"
+                    android:text="Hãy quay lại cửa hàng để chọn thêm sản phẩm"
+                    android:textColor="#888888"
+                    android:textSize="14sp"
+                    android:gravity="center" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="15dp"
-                        android:text="Gợi ý cho bạn"
-                        android:textColor="#FFFFFF"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rvSuggestions"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:nestedScrollingEnabled="false" />
-                </LinearLayout>
+                <Button
+                    android:id="@+id/btnShopNow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="30dp"
+                    android:text="TIẾP TỤC MUA SẮM"
+                    android:backgroundTint="#003399"
+                    android:textColor="#FFFFFF"
+                    android:paddingHorizontal="30dp" />
             </LinearLayout>
         </ScrollView>
 
-        <!-- Case 2: Cart with Items (Keeping IDs for existing Java logic) -->
+        <!-- Case 2: Cart with Items -->
         <RelativeLayout
             android:id="@+id/layoutCartContent"
             android:layout_width="match_parent"
@@ -155,7 +90,9 @@
                 android:id="@+id/rvCart"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_above="@id/layoutCheckoutBottom" />
+                android:layout_above="@id/layoutCheckoutBottom"
+                android:padding="8dp"
+                android:clipToPadding="false" />
 
             <LinearLayout
                 android:id="@+id/layoutCheckoutBottom"
@@ -163,37 +100,41 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentBottom="true"
                 android:orientation="vertical"
-                android:padding="10dp"
-                android:background="#f5f5f5">
+                android:padding="15dp"
+                android:background="#FFFFFF"
+                android:elevation="10dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="15dp">
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Tổng tiền:"
-                        android:textSize="18sp"
-                        android:textStyle="bold"
+                        android:text="Tổng thanh toán:"
+                        android:textSize="16sp"
                         android:textColor="#333333"/>
                     <TextView
                         android:id="@+id/txtTotal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="0đ"
+                        android:text="0₫"
                         android:textColor="#FF0000"
-                        android:textSize="18sp"
+                        android:textSize="20sp"
                         android:textStyle="bold"/>
                 </LinearLayout>
 
                 <Button
                     android:id="@+id/btnCheckout"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="THANH TOÁN"
-                    android:layout_marginTop="10dp"/>
+                    android:layout_height="55dp"
+                    android:text="TIẾN HÀNH THANH TOÁN"
+                    android:backgroundTint="#003399"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    app:cornerRadius="8dp" />
             </LinearLayout>
         </RelativeLayout>
 

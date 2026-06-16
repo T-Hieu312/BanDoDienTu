@@ -2,22 +2,30 @@ package com.example.bandodientu;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.bandodientu.database.AppDatabase;
+import com.example.bandodientu.model.Category;
 import com.example.bandodientu.model.Product;
 import com.example.bandodientu.util.ToastUtil;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class EditProductActivity extends AppCompatActivity {
 
-    private EditText edtName, edtPrice, edtImage, edtDesc, edtCategoryId;
+    private EditText edtName, edtPrice, edtImage, edtDesc;
+    private Spinner spnCategory;
     private Button btnSave, btnDelete;
     private int productId = -1;
     private Product currentProduct;
+    private List<Category> categoryList;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +33,7 @@ public class EditProductActivity extends AppCompatActivity {
         setContentView(R.layout.activity_edit_product);
 
         initViews();
+        loadCategories();
 
         productId = getIntent().getIntExtra("product_id", -1);
         if (productId != -1) {
@@ -46,9 +55,22 @@ public class EditProductActivity extends AppCompatActivity {
         edtPrice = findViewById(R.id.edtPrice);
         edtImage = findViewById(R.id.edtImage);
         edtDesc = findViewById(R.id.edtDesc);
-        edtCategoryId = findViewById(R.id.edtCategoryId);
+        spnCategory = findViewById(R.id.spnCategory);
         btnSave = findViewById(R.id.btnSave);
         btnDelete = findViewById(R.id.btnDelete);
+    }
+
+    private void loadCategories() {
+        categoryList = AppDatabase.getInstance(this).shopDao().getAllCategories();
+        List<String> categoryNames = new ArrayList<>();
+        for (Category c : categoryList) {
+            categoryNames.add(c.name);
+        }
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item, categoryNames);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spnCategory.setAdapter(adapter);
     }
 
     private void loadProductData() {
@@ -58,7 +80,14 @@ public class EditProductActivity extends AppCompatActivity {
             edtPrice.setText(String.valueOf(currentProduct.getPrice()));
             edtImage.setText(currentProduct.getImage());
             edtDesc.setText(currentProduct.getDescription());
-            edtCategoryId.setText(String.valueOf(currentProduct.getCategory_id()));
+            
+            // Set selection for spinner
+            for (int i = 0; i < categoryList.size(); i++) {
+                if (categoryList.get(i).category_id == currentProduct.getCategory_id()) {
+                    spnCategory.setSelection(i);
+                    break;
+                }
+            }
         }
     }
 
@@ -67,19 +96,18 @@ public class EditProductActivity extends AppCompatActivity {
         String priceStr = edtPrice.getText().toString().trim();
         String img = edtImage.getText().toString().trim();
         String desc = edtDesc.getText().toString().trim();
-        String catIdStr = edtCategoryId.getText().toString().trim();
 
-        if (name.isEmpty() || priceStr.isEmpty() || catIdStr.isEmpty()) {
+        if (name.isEmpty() || priceStr.isEmpty()) {
             ToastUtil.showCustomToast(this, "Vui lòng nhập đầy đủ thông tin");
             return;
         }
 
         int price = Integer.parseInt(priceStr);
-        int catId = Integer.parseInt(catIdStr);
+        int categoryId = categoryList.get(spnCategory.getSelectedItemPosition()).category_id;
 
         AppDatabase db = AppDatabase.getInstance(this);
         if (productId == -1) {
-            Product p = new Product(catId, name, price, img, desc);
+            Product p = new Product(categoryId, name, price, img, desc);
             db.shopDao().insertProduct(p);
             ToastUtil.showCustomToast(this, "Thêm sản phẩm thành công");
         } else {
@@ -87,7 +115,7 @@ public class EditProductActivity extends AppCompatActivity {
             currentProduct.setPrice(price);
             currentProduct.setImage(img);
             currentProduct.setDescription(desc);
-            currentProduct.setCategory_id(catId);
+            currentProduct.setCategory_id(categoryId);
             db.shopDao().updateProduct(currentProduct);
             ToastUtil.showCustomToast(this, "Cập nhật thành công");
         }

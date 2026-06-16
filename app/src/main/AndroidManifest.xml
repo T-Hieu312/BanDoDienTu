@@ -35,6 +35,9 @@
         <activity android:name=".AdminActivity" />
         <activity android:name=".AdminProductsActivity" />
         <activity android:name=".EditProductActivity" />
+        <activity android:name=".AdminUsersActivity" />
+        <activity android:name=".AdminCategoriesActivity" />
+        <activity android:name=".EditCategoryActivity" />
     </application>
 
 </manifest>
