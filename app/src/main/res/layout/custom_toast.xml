@@ -4,7 +4,7 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:background="@android:drawable/toast_frame"
-    android:backgroundTint="#CC333333"
+    android:backgroundTint="#D3D3D3"
     android:orientation="horizontal"
     android:padding="16dp">
 
@@ -12,7 +12,7 @@
         android:id="@+id/toast_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="#FFFFFF"
+        android:textColor="#4876FF"
         android:textSize="16sp"
         android:textStyle="bold" />
 </LinearLayout>

@@ -8,7 +8,7 @@ public class Order {
     @PrimaryKey(autoGenerate = true)
     public int order_id;
     public int user_id;
-    public int status; // 0: Giỏ hàng, 1: Chờ xác nhận, 2: Đang giao, 3: Đã giao, -1: Đã hủy
+    public int status; // 0: Giỏ hàng, 1: Chờ xác nhận, 2: Chờ lấy hàng, 3: Đang giao, 4: Đã giao, -1: Đã hủy
     public double total_amount;
     public String created_at;
 

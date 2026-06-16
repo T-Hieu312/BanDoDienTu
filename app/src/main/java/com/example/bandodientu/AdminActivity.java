@@ -14,7 +14,7 @@ import com.example.bandodientu.util.ToastUtil;
 
 import java.util.List;
 
-public class AdminActivity extends AppCompatActivity {
+public class AdminActivity extends BaseActivity {
 
     private TextView txtRevenue, txtListHeader;
     private RecyclerView rvOrders;

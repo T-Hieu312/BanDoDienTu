@@ -18,7 +18,7 @@ import android.view.View;
 import android.widget.Button;
 import com.example.bandodientu.util.ToastUtil;
 
-public class OrderDetailActivity extends AppCompatActivity {
+public class OrderDetailActivity extends BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,22 +54,17 @@ public class OrderDetailActivity extends AppCompatActivity {
         Button btnCancel = findViewById(R.id.btnCancelOrder);
         RecyclerView rv = findViewById(R.id.rvOrderProducts);
 
-        txtId.setText("Mã đơn hàng: #" + orderId);
+        txtId.setText(getString(R.string.order_id_prefix, orderId));
         
-        // Show shipping details correctly
-        String name = (order.receiver_name != null && !order.receiver_name.isEmpty()) ? order.receiver_name : "N/A";
-        String phone = (order.receiver_phone != null && !order.receiver_phone.isEmpty()) ? order.receiver_phone : "N/A";
-        String addr = (order.receiver_address != null && !order.receiver_address.isEmpty()) ? order.receiver_address : "N/A";
-
-        String shippingInfo = "Thông tin giao hàng:\n" +
-                "• Người nhận: " + name + "\n" +
-                "• SĐT: " + phone + "\n" +
-                "• Địa chỉ: " + addr;
+        String shippingInfo = getString(R.string.shipping_info_header) + "\n" +
+                getString(R.string.receiver_name, (order.receiver_name != null && !order.receiver_name.isEmpty()) ? order.receiver_name : "N/A") + "\n" +
+                getString(R.string.receiver_phone, (order.receiver_phone != null && !order.receiver_phone.isEmpty()) ? order.receiver_phone : "N/A") + "\n" +
+                getString(R.string.receiver_addr, (order.receiver_address != null && !order.receiver_address.isEmpty()) ? order.receiver_address : "N/A");
         
         TextView txtShipping = findViewById(R.id.txtShippingInfo);
         txtShipping.setText(shippingInfo);
 
-        String statusText = "Chờ xác nhận";
+        String statusText = getString(R.string.status_name_pending);
         int statusColor = android.graphics.Color.parseColor("#FFA500");
         
         // Show Cancel button ONLY if status is 1 (Pending)
@@ -77,36 +72,43 @@ public class OrderDetailActivity extends AppCompatActivity {
             btnCancel.setVisibility(View.VISIBLE);
             btnCancel.setOnClickListener(v -> {
                 order.status = -1; // Canceled
-                db.shopDao().updateOrder(order);
-                ToastUtil.showCustomToast(this, "Đã hủy đơn hàng thành công");
-                loadOrderData(orderId); // Refresh
+                new Thread(() -> {
+                    db.shopDao().updateOrder(order);
+                    runOnUiThread(() -> {
+                        ToastUtil.showCustomToast(this, getString(R.string.cancel_success));
+                        loadOrderData(orderId); // Refresh
+                    });
+                }).start();
             });
         } else {
             btnCancel.setVisibility(View.GONE);
         }
 
         if (order.status == 2) {
-            statusText = "Đang giao";
-            statusColor = android.graphics.Color.parseColor("#0066FF");
+            statusText = getString(R.string.status_name_pickup);
+            statusColor = android.graphics.Color.parseColor("#4285F4");
         } else if (order.status == 3) {
-            statusText = "Đã giao";
+            statusText = getString(R.string.status_name_shipping);
+            statusColor = android.graphics.Color.parseColor("#0066FF");
+        } else if (order.status == 4) {
+            statusText = getString(R.string.status_name_delivered);
             statusColor = android.graphics.Color.parseColor("#009933");
         } else if (order.status == -1) {
-            statusText = "Đã hủy";
-            statusColor = android.graphics.Color.parseColor("#999999");
+            statusText = getString(R.string.status_name_canceled);
+            statusColor = android.graphics.Color.parseColor("#FF0000");
         }
         
-        txtStatus.setText("Trạng thái: " + statusText);
+        txtStatus.setText(getString(R.string.order_status_prefix, statusText));
         txtStatus.setTextColor(statusColor);
 
         // Standard shipping fee 20,000
         double itemsTotal = order.total_amount - 20000;
-        if (itemsTotal < 0) itemsTotal = 0; // Fallback for direct buy logic if needed
+        if (itemsTotal < 0) itemsTotal = 0;
 
         txtTotal.setText(String.format("%,.0f₫", itemsTotal));
         txtFinal.setText(String.format("%,.0f₫", order.total_amount));
         
         rv.setLayoutManager(new LinearLayoutManager(this));
-        rv.setAdapter(new CartAdapter(details, true)); // Fixed to use read-only mode
+        rv.setAdapter(new CartAdapter(details, true));
     }
 }

@@ -1,24 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#FFFFFF">
+    android:background="#F5F5F5"
+    android:orientation="vertical">
 
-    <!-- SEARCH HEADER -->
+    <!-- Header Search -->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="#003399"
         android:paddingTop="65dp"
-        android:paddingHorizontal="10dp"
-        android:paddingBottom="10dp"
-        android:background="#003399">
+        android:paddingBottom="15dp"
+        android:paddingHorizontal="15dp">
 
         <EditText
             android:id="@+id/edtSearchCategory"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Tìm sản phẩm, thương hiệu..."
+            android:hint="@string/search_hint"
             android:background="@drawable/bg_search"
             android:paddingHorizontal="15dp"
             android:paddingVertical="10dp"
@@ -35,17 +36,18 @@
         android:layout_height="match_parent"
         android:orientation="horizontal">
 
-        <!-- SIDEBAR -->
+        <!-- Left Menu -->
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvSidebar"
+            android:id="@+id/rvMainCategories"
             android:layout_width="100dp"
             android:layout_height="match_parent"
-            android:background="#F5F5F5"/>
+            android:background="#FFFFFF"/>
 
-        <!-- CONTENT -->
+        <!-- Right Content -->
         <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -57,7 +59,7 @@
                     android:id="@+id/txtHeaderName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Danh mục"
+                    android:text="@string/nav_category"
                     android:textColor="#333333"
                     android:textSize="20sp"
                     android:textStyle="bold"/>
@@ -78,9 +80,10 @@
                     android:nestedScrollingEnabled="false"/>
 
                 <TextView
+                    android:id="@+id/txtViewAllInCategory"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Xem tất cả sản phẩm Điện lạnh >"
+                    android:text="@string/view_all_in_cat_format"
                     android:background="@drawable/bg_search"
                     android:backgroundTint="#F0F5FF"
                     android:textColor="#003399"
@@ -91,7 +94,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Có thể bạn thích"
+                    android:text="@string/recommended"
                     android:textColor="#333333"
                     android:textSize="18sp"
                     android:textStyle="bold"

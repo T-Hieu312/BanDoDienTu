@@ -12,7 +12,7 @@ import com.example.bandodientu.database.AppDatabase;
 import com.example.bandodientu.model.User;
 import com.example.bandodientu.util.ToastUtil;
 
-public class RegisterActivity extends AppCompatActivity {
+public class RegisterActivity extends BaseActivity {
 
     private EditText edtFullName, edtEmail, edtPassword, edtPhone, edtAddress;
     private Button btnRegister;

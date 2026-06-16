@@ -4,13 +4,11 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
-import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -22,6 +20,7 @@ import com.example.bandodientu.OrderTrackingActivity;
 import com.example.bandodientu.R;
 import com.example.bandodientu.WalletActivity;
 import com.example.bandodientu.database.AppDatabase;
+import com.example.bandodientu.util.LocaleHelper;
 import com.example.bandodientu.util.ToastUtil;
 
 public class ProfileFragment extends Fragment {
@@ -45,6 +44,8 @@ public class ProfileFragment extends Fragment {
         setupOrderBadges(view);
         setupClickListeners(view);
 
+        view.findViewById(R.id.btnChangeLanguage).setOnClickListener(v -> toggleLanguage());
+
         return view;
     }
 
@@ -64,19 +65,17 @@ public class ProfileFragment extends Fragment {
         SharedPreferences pref = getActivity().getSharedPreferences("USER_INFO", Context.MODE_PRIVATE);
         userId = pref.getInt("user_id", -1);
 
-        // ALWAYS show "Chào mừng bạn!" as the primary title
-        txtName.setText("Chào mừng bạn!");
+        txtName.setText(getString(R.string.greeting));
         txtName.setVisibility(View.VISIBLE);
 
         if (userId != -1) {
-            // Logged in
             String fullName = pref.getString("full_name", "User");
-            txtEmail.setText(fullName); // User name as sub-header
+            txtEmail.setText(fullName);
             txtEmail.setTextColor(Color.WHITE);
             txtEmail.setTextSize(16);
             
-            btnLogout.setText("Đăng xuất");
-            btnLogout.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#FFA500"))); // Orange
+            btnLogout.setText(getString(R.string.logout));
+            btnLogout.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#FFA500")));
             btnLogout.setTextColor(Color.WHITE);
             updateBadges();
 
@@ -86,13 +85,12 @@ public class ProfileFragment extends Fragment {
                 btnAdminPanel.setOnClickListener(v -> startActivity(new Intent(getActivity(), AdminActivity.class)));
             }
         } else {
-            // Guest
-            txtEmail.setText("Theo dõi đơn hàng & nhận ưu đãi độc quyền");
+            txtEmail.setText(getString(R.string.cart_empty_sub)); 
             txtEmail.setTextColor(Color.parseColor("#CCCCCC"));
             txtEmail.setTextSize(12);
             
-            btnLogout.setText("Đăng nhập / Đăng ký →");
-            btnLogout.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#121A33"))); // Dark Blue
+            btnLogout.setText(getString(R.string.profile_login_btn));
+            btnLogout.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#121A33")));
             btnLogout.setTextColor(Color.WHITE);
             hideAllBadges();
             
@@ -101,15 +99,15 @@ public class ProfileFragment extends Fragment {
     }
 
     private void setupOrderBadges(View view) {
-        view.findViewById(R.id.btnPending).setOnClickListener(v -> openTracking(1)); // Chờ xác nhận
-        view.findViewById(R.id.btnProcessing).setOnClickListener(v -> openTracking(2)); // Chờ lấy hàng
-        view.findViewById(R.id.btnShipping).setOnClickListener(v -> openTracking(2)); // Chờ giao hàng -> Status 2
-        view.findViewById(R.id.btnRate).setOnClickListener(v -> openTracking(3)); // Đánh giá -> Status 3
+        view.findViewById(R.id.btnPending).setOnClickListener(v -> openTracking(1));
+        view.findViewById(R.id.btnProcessing).setOnClickListener(v -> openTracking(2));
+        view.findViewById(R.id.btnShipping).setOnClickListener(v -> openTracking(3));
+        view.findViewById(R.id.btnRate).setOnClickListener(v -> openTracking(4));
     }
 
     private void openTracking(int status) {
         if (userId == -1) {
-            ToastUtil.showCustomToast(getContext(), "Vui lòng đăng nhập");
+            ToastUtil.showCustomToast(getContext(), getString(R.string.please_sign_in));
             return;
         }
         Intent intent = new Intent(getActivity(), OrderTrackingActivity.class);
@@ -121,18 +119,17 @@ public class ProfileFragment extends Fragment {
         if (getContext() == null || userId == -1) return;
         new Thread(() -> {
             AppDatabase db = AppDatabase.getInstance(getContext());
-            // Status: 1: Chờ xác nhận, 2: Đang giao, 3: Đã giao
-            int pendingCount = db.shopDao().getOrderCountByStatus(userId, 1);
-            int shippingCount = db.shopDao().getOrderCountByStatus(userId, 2);
-            int completedCount = db.shopDao().getOrderCountByStatus(userId, 3);
+            int c1 = db.shopDao().getOrderCountByStatus(userId, 1);
+            int c2 = db.shopDao().getOrderCountByStatus(userId, 2);
+            int c3 = db.shopDao().getOrderCountByStatus(userId, 3);
+            int c4 = db.shopDao().getOrderCountByStatus(userId, 4);
 
             if (getActivity() != null) {
                 getActivity().runOnUiThread(() -> {
-                    updateSingleBadge(badgePending, pendingCount);
-                    updateSingleBadge(badgeShipping, shippingCount);
-                    updateSingleBadge(badgeRate, completedCount);
-                    // Processing badge is hidden or mapped to 2 as well
-                    badgeProcessing.setVisibility(View.GONE);
+                    updateSingleBadge(badgePending, c1);
+                    updateSingleBadge(badgeProcessing, c2);
+                    updateSingleBadge(badgeShipping, c3);
+                    updateSingleBadge(badgeRate, c4);
                 });
             }
         }).start();
@@ -144,8 +141,8 @@ public class ProfileFragment extends Fragment {
             badge.setText(String.valueOf(count));
             badge.setVisibility(View.VISIBLE);
             badge.setBackground(null);
-            badge.setTextColor(Color.parseColor("#FF0000")); // Solid Red Text
-            badge.setTextSize(13); // Make it visible
+            badge.setTextColor(Color.parseColor("#FF0000"));
+            badge.setTextSize(13);
             badge.setTypeface(null, android.graphics.Typeface.BOLD);
         } else {
             badge.setVisibility(View.GONE);
@@ -159,13 +156,31 @@ public class ProfileFragment extends Fragment {
         if (badgeRate != null) badgeRate.setVisibility(View.GONE);
     }
 
+    private void toggleLanguage() {
+        String currentLang = LocaleHelper.getLanguage(getContext());
+        String targetLang = currentLang.equals("vi") ? "en" : "vi";
+
+        new androidx.appcompat.app.AlertDialog.Builder(getContext())
+                .setTitle(getString(R.string.lang_confirm_title))
+                .setMessage(getString(R.string.lang_confirm_msg))
+                .setPositiveButton(getString(R.string.confirm_yes), (dialog, which) -> {
+                    LocaleHelper.setLocale(getContext(), targetLang);
+                    Intent intent = new Intent(getActivity(), com.example.bandodientu.MainActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    if (getActivity() != null) getActivity().finish();
+                })
+                .setNegativeButton(getString(R.string.confirm_no), null)
+                .show();
+    }
+
     private void setupClickListeners(View view) {
         btnLogout.setOnClickListener(v -> {
             if (userId != -1) {
                 SharedPreferences.Editor editor = getActivity().getSharedPreferences("USER_INFO", Context.MODE_PRIVATE).edit();
                 editor.clear();
                 editor.apply();
-                ToastUtil.showCustomToast(getContext(), "Đã đăng xuất thành công");
+                ToastUtil.showCustomToast(getContext(), getString(R.string.logout_success));
                 startActivity(new Intent(getActivity(), LoginActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
             } else {
                 startActivity(new Intent(getActivity(), LoginActivity.class));
@@ -174,37 +189,41 @@ public class ProfileFragment extends Fragment {
 
         view.findViewById(R.id.btnWallet).setOnClickListener(v -> {
             if (userId != -1) startActivity(new Intent(getActivity(), WalletActivity.class));
-            else ToastUtil.showCustomToast(getContext(), "Vui lòng đăng nhập để xem ví");
+            else ToastUtil.showCustomToast(getContext(), getString(R.string.please_sign_in_to_view_wallet));
         });
 
         view.findViewById(R.id.txtViewOrderHistory).setOnClickListener(v -> {
             if (userId != -1) startActivity(new Intent(getActivity(), OrderTrackingActivity.class));
-            else ToastUtil.showCustomToast(getContext(), "Vui lòng đăng nhập");
+            else ToastUtil.showCustomToast(getContext(), getString(R.string.please_sign_in));
         });
 
-        int[] ids = {R.id.ic1, R.id.ic2, R.id.ic3, R.id.ic4, R.id.ic5, R.id.ic_policy};
-        String[] titles = {"Hướng dẫn mua online", "Phương thức thanh toán", "Thông tin chuyển khoản", "Đổi trả, bảo hành", "Giao hàng, lắp đặt", "Điều khoản sử dụng"};
+        int[] ids = {R.id.btnGuide, R.id.btnPayment, R.id.btnBank, R.id.btnReturn, R.id.btnDelivery, R.id.btnTerms};
+        String[] titles = {
+            getString(R.string.guide_online), getString(R.string.payment_method),
+            getString(R.string.bank_info), getString(R.string.return_policy),
+            getString(R.string.delivery_install), getString(R.string.terms_of_use)
+        };
         String[] contents = {
-            "1. Chọn sản phẩm\n2. Thêm vào giỏ hàng\n3. Nhập địa chỉ và thanh toán",
-            "Chúng tôi hỗ trợ:\n- Thanh toán khi nhận hàng (COD)\n- Chuyển khoản ngân hàng",
-            "Ngân hàng Vietcombank\nSố tài khoản: 0123456789\nChủ TK: CONG TY DIEN TU",
-            "Chính sách đổi trả trong 7 ngày nếu có lỗi từ nhà sản xuất. Bảo hành chính hãng 12-24 tháng.",
-            "Giao hàng nhanh trong 24h nội thành. Miễn phí lắp đặt cho các thiết bị điện lạnh.",
-            "Bằng cách sử dụng ứng dụng, bạn đồng ý với các điều khoản bảo mật và quy định mua hàng của chúng tôi."
+            "1. Choose product\n2. Add to cart\n3. Enter address and pay",
+            "We support:\n- Cash on Delivery (COD)\n- Bank Transfer",
+            "Vietcombank\nAccount: 0123456789\nName: ELECTRONIC COMPANY",
+            "7-day return for manufacturer defects. 12-24 month warranty.",
+            "Fast 24h delivery. Free installation for refrigeration devices.",
+            "By using the app, you agree to our terms and conditions."
         };
 
         for (int i = 0; i < ids.length; i++) {
             final String title = titles[i];
             final String content = contents[i];
             View item = view.findViewById(ids[i]);
-            if (item != null && item.getParent() instanceof View) {
-                ((View) item.getParent()).setOnClickListener(v -> showInfoDialog(title, content));
+            if (item != null) {
+                item.setOnClickListener(v -> showInfoDialog(title, content));
             }
         }
     }
 
     private void showInfoDialog(String title, String content) {
-        new androidx.appcompat.app.AlertDialog.Builder(getContext()).setTitle(title).setMessage(content).setPositiveButton("Đóng", null).show();
+        new androidx.appcompat.app.AlertDialog.Builder(getContext()).setTitle(title).setMessage(content).setPositiveButton(getString(R.string.dialog_close), null).show();
     }
 
     @Override

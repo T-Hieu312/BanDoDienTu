@@ -26,10 +26,11 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
+            android:layout_centerHorizontal="true"
             android:text="Quản lý sản phẩm"
+            android:layout_marginTop="10dp"
             android:textColor="#FFFFFF"
-            android:textSize="18sp"
+            android:textSize="23sp"
             android:textStyle="bold" />
 
         <ImageButton

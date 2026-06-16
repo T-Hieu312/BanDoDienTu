@@ -4,6 +4,7 @@ import android.content.Context;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import com.example.bandodientu.R;
 import com.example.bandodientu.model.Category;
 import com.example.bandodientu.model.Order;
 import com.example.bandodientu.model.OrderDetail;
@@ -13,20 +14,18 @@ import com.example.bandodientu.model.Wishlist;
 import java.util.ArrayList;
 import java.util.List;
 
-// exportSchema = false để mất cảnh báo vàng
-@Database(entities = {User.class, Category.class, Product.class, Order.class, OrderDetail.class, Wishlist.class}, version = 2, exportSchema = false)
+@Database(entities = {User.class, Category.class, Product.class, Order.class, OrderDetail.class, Wishlist.class}, version = 6, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 
     private static AppDatabase instance;
     public abstract ShopDao shopDao();
 
-    // Hàm này giúp lấy database ở bất cứ đâu trong app mà không bị tạo mới lãng phí
     public static synchronized AppDatabase getInstance(Context context) {
         if (instance == null) {
             instance = Room.databaseBuilder(context.getApplicationContext(),
                             AppDatabase.class, "electronic_shop_db")
-                    .fallbackToDestructiveMigration() // Tự động xóa/tạo lại nếu ông đổi cấu trúc bảng
-                    .allowMainThreadQueries() // Cho phép chạy thử trên luồng chính để test nhanh
+                    .fallbackToDestructiveMigration()
+                    .allowMainThreadQueries()
                     .build();
             instance.seedData();
         }
@@ -36,28 +35,29 @@ public abstract class AppDatabase extends RoomDatabase {
     private void seedData() {
         if (shopDao().getAllCategories().isEmpty()) {
             List<Category> categories = new ArrayList<>();
-            
+
             Category c1 = new Category(); 
             c1.name = "Điện lạnh"; 
-            c1.image = "https://png.pngtree.com/png-vector/20250725/ourlarge/pngtree-silver-premium-refrigerator-freezer-cutout-image-png-image_16862300.webp";
+            c1.image = "dienlanh"; 
             
             Category c2 = new Category(); 
             c2.name = "Điện tử"; 
-            c2.image = "https://png.pngtree.com/png-clipart/20250416/original/pngtree-ultra-hd-smart-tv-with-scenic-landscape-display-png-image_20692832.png";
+            c2.image = "dientu";
             
             Category c3 = new Category(); 
             c3.name = "Điện gia dụng"; 
-            c3.image = "https://png.pngtree.com/png-clipart/20250308/original/pngtree-modern-stainless-steel-electric-oven-with-open-door-png-image_20600391.png";
+            c3.image = "giadung";
             
             Category c4 = new Category(); 
             c4.name = "Điện thoại"; 
-            c4.image = "https://png.pngtree.com/png-clipart/20240321/original/pngtree-smart-phone-mockup-png-png-image_14640632.png";
+            c4.image = "dienthoai";
             
             Category c5 = new Category(); 
             c5.name = "Sản phẩm khác"; 
-            c5.image = "https://cdn-icons-png.flaticon.com/512/570/570223.png";
+            c5.image = "khac";
 
-            categories.add(c1); categories.add(c2); categories.add(c3); 
+
+            categories.add(c1); categories.add(c2); categories.add(c3);
             categories.add(c4); categories.add(c5);
             shopDao().insertCategories(categories);
 

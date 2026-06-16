@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="#F5F5F5"
     android:orientation="vertical">
 
     <RelativeLayout
+        android:id="@+id/layoutHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="#003399"
-        android:paddingTop="60dp"
-        android:paddingBottom="15dp"
-        android:paddingStart="15dp"
-        android:paddingEnd="15dp">
+        android:paddingTop="65dp"
+        android:paddingBottom="20dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            android:text="SẢN PHẨM YÊU THÍCH"
+            android:layout_centerInParent="true"
+            android:text="@string/nav_favorite"
             android:textColor="#FFFFFF"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -49,28 +49,25 @@
                 android:layout_height="100dp"
                 android:src="@android:drawable/btn_star_big_on"
                 android:alpha="0.1"
-                android:contentDescription="Empty Wishlist"
-                xmlns:app="http://schemas.android.com/apk/res-auto"
-                app:tint="#000000"/>
+                android:contentDescription="Empty" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Chưa có sản phẩm yêu thích"
+                android:layout_marginTop="20dp"
+                android:text="@string/no_fav_products"
                 android:textColor="#333333"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:layout_marginTop="20dp"/>
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Nhấn tim trên sản phẩm để lưu vào danh sách\nyêu thích."
-                android:textColor="#666666"
-                android:textSize="14sp"
+                android:layout_marginTop="10dp"
                 android:gravity="center"
-                android:layout_marginTop="10dp"/>
-
+                android:text="@string/no_fav_sub"
+                android:textColor="#999999"
+                android:textSize="13sp" />
         </LinearLayout>
     </RelativeLayout>
 

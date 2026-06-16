@@ -2,22 +2,22 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/home"
-        android:icon="@android:drawable/ic_menu_today"
-        android:title="Trang chủ" />
+        android:icon="@drawable/home"
+        android:title="@string/nav_home" />
     <item
         android:id="@+id/category"
-        android:icon="@android:drawable/ic_menu_sort_by_size"
-        android:title="Danh mục" />
+        android:icon="@drawable/category"
+        android:title="@string/nav_category" />
     <item
         android:id="@+id/favorite"
-        android:icon="@android:drawable/btn_star_big_on"
-        android:title="Yêu thích" />
+        android:icon="@drawable/love"
+        android:title="@string/nav_favorite" />
     <item
         android:id="@+id/cart"
-        android:icon="@android:drawable/ic_menu_send"
-        android:title="Giỏ hàng" />
+        android:icon="@drawable/cart"
+        android:title="@string/nav_cart" />
     <item
         android:id="@+id/profile"
-        android:icon="@android:drawable/ic_menu_myplaces"
-        android:title="Tài khoản" />
+        android:icon="@drawable/account"
+        android:title="@string/nav_profile" />
 </menu>

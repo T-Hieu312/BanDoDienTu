@@ -3,18 +3,20 @@ package com.example.bandodientu.model;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
-@Entity(tableName = "Products") // Thêm dòng này để biến Class thành Bảng
+@Entity(tableName = "Products")
 public class Product {
-    @PrimaryKey(autoGenerate = true) // Cần có khóa chính để quản lý sản phẩm
+    @PrimaryKey(autoGenerate = true)
     private int product_id;
-
-    private int category_id; // Thêm cái này để sau này ông làm chức năng Lọc theo danh mục
-    private String name;
+    private int category_id;
+    
+    private String name;        // Tiếng Việt
+    private String nameEn;      // Tiếng Anh (Tùy chọn)
+    private String description; // Tiếng Việt
+    private String descriptionEn; // Tiếng Anh (Tùy chọn)
+    
     private int price;
-    private String image; // Lưu tên ảnh hoặc đường dẫn ảnh
-    private String description; // Thêm mô tả cho đồ điện tử nó chi tiết
+    private String image;
 
-    // Constructor (Giữ lại cái cũ của ông và thêm các trường mới)
     public Product(int category_id, String name, int price, String image, String description) {
         this.category_id = category_id;
         this.name = name;
@@ -23,7 +25,7 @@ public class Product {
         this.description = description;
     }
 
-    // Các hàm Getter/Setter (Quan trọng để Room có thể đọc/ghi dữ liệu)
+    // Getters and Setters
     public int getProduct_id() { return product_id; }
     public void setProduct_id(int product_id) { this.product_id = product_id; }
 
@@ -33,12 +35,18 @@ public class Product {
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
 
+    public String getNameEn() { return nameEn; }
+    public void setNameEn(String nameEn) { this.nameEn = nameEn; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public String getDescriptionEn() { return descriptionEn; }
+    public void setDescriptionEn(String descriptionEn) { this.descriptionEn = descriptionEn; }
+
     public int getPrice() { return price; }
     public void setPrice(int price) { this.price = price; }
 
     public String getImage() { return image; }
     public void setImage(String image) { this.image = image; }
-
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
 }

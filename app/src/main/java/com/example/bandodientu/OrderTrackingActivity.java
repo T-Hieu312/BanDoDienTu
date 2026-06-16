@@ -15,7 +15,7 @@ import com.example.bandodientu.model.Order;
 
 import java.util.List;
 
-public class OrderTrackingActivity extends AppCompatActivity {
+public class OrderTrackingActivity extends BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

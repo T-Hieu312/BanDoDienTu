@@ -20,11 +20,12 @@ import com.example.bandodientu.ProductDetailActivity;
 import com.example.bandodientu.R;
 import com.example.bandodientu.database.AppDatabase;
 import com.example.bandodientu.model.Product;
+import com.example.bandodientu.util.LangHelper;
+import com.example.bandodientu.util.LocaleHelper;
 import com.example.bandodientu.util.ProductPriceUtil;
 import com.example.bandodientu.util.ToastUtil;
 
 import java.util.List;
-import java.util.Random;
 
 public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHolder> {
 
@@ -71,11 +72,10 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Product p = list.get(position);
 
-        holder.name.setText(p.getName());
+        String lang = LocaleHelper.getLanguage(holder.itemView.getContext());
+        holder.name.setText(LangHelper.getName(p, lang));
 
-        // Consistent Dynamic Pricing Logic using Shared Utility
         ProductPriceUtil.PriceInfo priceInfo = ProductPriceUtil.getPriceInfo(p.getProduct_id(), p.getPrice());
-        
         TextView txtDiscount = holder.itemView.findViewById(R.id.txtDiscount);
         TextView txtOldPrice = holder.itemView.findViewById(R.id.txtOldPrice);
 
@@ -102,22 +102,30 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
                 SharedPreferences pref = v.getContext().getSharedPreferences("USER_INFO", android.content.Context.MODE_PRIVATE);
                 int userId = pref.getInt("user_id", -1);
                 if (userId != -1) {
-                    AppDatabase.getInstance(v.getContext()).shopDao().deleteWishlist(userId, p.getProduct_id());
-                    list.remove(position);
-                    notifyItemRemoved(position);
-                    notifyItemRangeChanged(position, list.size());
-                    ToastUtil.showCustomToast(v.getContext(), "Đã xóa khỏi yêu thích");
+                    new Thread(() -> {
+                        AppDatabase.getInstance(v.getContext()).shopDao().deleteWishlist(userId, p.getProduct_id());
+                        v.post(() -> {
+                            list.remove(position);
+                            notifyItemRemoved(position);
+                            notifyItemRangeChanged(position, list.size());
+                            ToastUtil.showCustomToast(v.getContext(), "Đã xóa khỏi yêu thích");
+                        });
+                    }).start();
                 }
             });
         } else if (holder.btnRemove != null) {
             holder.btnRemove.setVisibility(View.GONE);
         }
 
+        // Crash Fix: Add null check for product image URL
+        String imageUrl = (p.getImage() != null && !p.getImage().isEmpty()) ? p.getImage() : "https://cdn-icons-png.flaticon.com/512/570/570223.png";
+
         Glide.with(holder.itemView.getContext())
-                .load(p.getImage())
+                .load(imageUrl)
+                .placeholder(android.R.drawable.ic_menu_gallery)
+                .error(android.R.drawable.ic_menu_report_image)
                 .into(holder.img);
 
-        // click item
         holder.itemView.setOnClickListener(v -> {
             if (isAdminMode) {
                 Intent intent = new Intent(v.getContext(), EditProductActivity.class);
@@ -133,6 +141,6 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
 
     @Override
     public int getItemCount() {
-        return list.size();
+        return list != null ? list.size() : 0;
     }
 }

@@ -24,8 +24,7 @@ public class AdminOrderAdapter extends RecyclerView.Adapter<AdminOrderAdapter.Vi
 
     private List<Order> list;
     private OnOrderActionListener listener;
-    private final String[] statusNames = {"Hủy đơn", "Chờ xác nhận", "Đang giao", "Đã giao"};
-    private final int[] statusCodes = {-1, 1, 2, 3};
+    private final int[] statusCodes = {-1, 1, 2, 3, 4};
 
     public interface OnOrderActionListener {
         void onAction();
@@ -34,6 +33,16 @@ public class AdminOrderAdapter extends RecyclerView.Adapter<AdminOrderAdapter.Vi
     public AdminOrderAdapter(List<Order> list, OnOrderActionListener listener) {
         this.list = list;
         this.listener = listener;
+    }
+
+    private String[] getLocalizedStatusNames(android.content.Context context) {
+        return new String[]{
+            context.getString(R.string.status_name_canceled),
+            context.getString(R.string.status_name_pending),
+            context.getString(R.string.status_name_pickup),
+            context.getString(R.string.status_name_shipping),
+            context.getString(R.string.status_name_delivered)
+        };
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
@@ -61,21 +70,24 @@ public class AdminOrderAdapter extends RecyclerView.Adapter<AdminOrderAdapter.Vi
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Order o = list.get(position);
-        holder.id.setText("Đơn hàng #" + o.order_id);
+        holder.id.setText(holder.itemView.getContext().getString(R.string.order_id_prefix, o.order_id));
         holder.total.setText(String.format("%,.0f₫", o.total_amount));
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(holder.itemView.getContext(),
-                android.R.layout.simple_spinner_item, statusNames);
+                android.R.layout.simple_spinner_item, getLocalizedStatusNames(holder.itemView.getContext()));
         adapter.setDropDownViewResource(R.layout.item_spinner_dropdown);
         holder.spinnerStatus.setAdapter(adapter);
 
-        // Set current status in spinner
+        int selectionIndex = 1;
         for (int i = 0; i < statusCodes.length; i++) {
             if (statusCodes[i] == o.status) {
-                holder.spinnerStatus.setSelection(i, false);
+                selectionIndex = i;
                 break;
             }
         }
+        
+        final int finalSelection = selectionIndex;
+        holder.spinnerStatus.post(() -> holder.spinnerStatus.setSelection(finalSelection, false));
 
         holder.spinnerStatus.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override

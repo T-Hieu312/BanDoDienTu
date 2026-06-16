@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
             android:layout_marginTop="10dp"
-            android:text="Đặt hàng"
+            android:text="@string/checkout_header"
             android:textColor="#333333"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -56,7 +56,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Phương thức nhận hàng"
+                    android:text="@string/receiving_method"
                     android:textColor="#333333"
                     android:textStyle="bold"
                     android:textSize="16sp" />
@@ -71,7 +71,7 @@
                         android:id="@+id/btnDelivery"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Giao hàng tận nơi"
+                        android:text="@string/home_delivery"
                         android:textAllCaps="false"
                         android:textColor="#FFFFFF"
                         android:backgroundTint="#003399"
@@ -91,7 +91,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Địa chỉ giao hàng"
+                    android:text="@string/shipping_address"
                     android:textColor="#333333"
                     android:textStyle="bold" />
 
@@ -100,7 +100,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:hint="Nhập địa chỉ nhận hàng..."
+                    android:hint="@string/address_input_hint"
                     android:padding="10dp"
                     android:background="@android:drawable/editbox_background"
                     android:textSize="14sp"
@@ -112,7 +112,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="15dp"
-                    android:hint="Ghi chú đơn hàng (nếu có)..."
+                    android:hint="@string/order_note_hint"
                     android:padding="10dp"
                     android:background="@android:drawable/editbox_background"
                     android:minLines="2"
@@ -134,7 +134,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Người mua"
+                    android:text="@string/buyer_info"
                     android:textColor="#333333"
                     android:textStyle="bold"
                     android:textSize="16sp" />
@@ -144,7 +144,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="15dp"
-                    android:hint="Họ và tên người mua"
+                    android:hint="@string/full_name_hint"
                     android:drawableStart="@android:drawable/ic_menu_myplaces"
                     android:drawablePadding="15dp"
                     android:textColor="#333333"
@@ -159,7 +159,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="15dp"
-                    android:hint="Số điện thoại liên hệ"
+                    android:hint="@string/phone_hint"
                     android:drawableStart="@android:drawable/ic_menu_call"
                     android:drawablePadding="15dp"
                     android:textColor="#333333"
@@ -182,7 +182,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Thanh toán"
+                    android:text="@string/payment_header"
                     android:textColor="#333333"
                     android:textStyle="bold"
                     android:textSize="16sp" />
@@ -203,7 +203,7 @@
                         android:layout_height="wrap_content"
                         android:layout_toEndOf="@id/icCod"
                         android:layout_marginStart="15dp"
-                        android:text="Thanh toán khi nhận hàng (COD)"
+                        android:text="@string/cod_label"
                         android:textColor="#003399"
                         android:textStyle="bold"/>
                     <ImageView
@@ -229,7 +229,7 @@
                     android:id="@+id/txtProductCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Sản phẩm (1)"
+                    android:text="@string/purchased_products"
                     android:textColor="#333333"
                     android:textStyle="bold"
                     android:textSize="16sp" />
@@ -250,14 +250,14 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Tạm tính"
+                        android:text="@string/items_total"
                         android:textColor="#666666" />
                     <TextView
                         android:id="@+id/txtSubtotal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
-                        android:text="2.990.000₫"
+                        android:text="0₫"
                         android:textColor="#333333" />
                 </RelativeLayout>
 
@@ -268,7 +268,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Phí vận chuyển"
+                        android:text="@string/shipping_fee_label"
                         android:textColor="#666666" />
                     <TextView
                         android:id="@+id/txtShippingFee"
@@ -286,7 +286,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Tổng cộng"
+                        android:text="@string/final_payment"
                         android:textColor="#333333"
                         android:textStyle="bold"
                         android:textSize="16sp" />
@@ -295,7 +295,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
-                        android:text="2.990.000₫"
+                        android:text="0₫"
                         android:textColor="#CC0000"
                         android:textStyle="bold"
                         android:textSize="18sp" />

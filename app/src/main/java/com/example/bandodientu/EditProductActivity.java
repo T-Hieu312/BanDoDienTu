@@ -6,15 +6,13 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import com.example.bandodientu.database.AppDatabase;
 import com.example.bandodientu.model.Product;
 import com.example.bandodientu.util.ToastUtil;
 
-public class EditProductActivity extends AppCompatActivity {
+public class EditProductActivity extends BaseActivity {
 
-    private EditText edtName, edtPrice, edtImage, edtDesc, edtCategoryId;
+    private EditText edtName, edtNameEn, edtPrice, edtImage, edtDesc, edtDescEn, edtCategoryId;
     private Button btnSave, btnDelete;
     private int productId = -1;
     private Product currentProduct;
@@ -43,30 +41,40 @@ public class EditProductActivity extends AppCompatActivity {
 
     private void initViews() {
         edtName = findViewById(R.id.edtName);
+        edtNameEn = findViewById(R.id.edtNameEn);
         edtPrice = findViewById(R.id.edtPrice);
         edtImage = findViewById(R.id.edtImage);
         edtDesc = findViewById(R.id.edtDesc);
+        edtDescEn = findViewById(R.id.edtDescEn);
         edtCategoryId = findViewById(R.id.edtCategoryId);
         btnSave = findViewById(R.id.btnSave);
         btnDelete = findViewById(R.id.btnDelete);
     }
 
     private void loadProductData() {
-        currentProduct = AppDatabase.getInstance(this).shopDao().getProductById(productId);
-        if (currentProduct != null) {
-            edtName.setText(currentProduct.getName());
-            edtPrice.setText(String.valueOf(currentProduct.getPrice()));
-            edtImage.setText(currentProduct.getImage());
-            edtDesc.setText(currentProduct.getDescription());
-            edtCategoryId.setText(String.valueOf(currentProduct.getCategory_id()));
-        }
+        new Thread(() -> {
+            currentProduct = AppDatabase.getInstance(this).shopDao().getProductById(productId);
+            if (currentProduct != null) {
+                runOnUiThread(() -> {
+                    edtName.setText(currentProduct.getName());
+                    edtNameEn.setText(currentProduct.getNameEn());
+                    edtPrice.setText(String.valueOf(currentProduct.getPrice()));
+                    edtImage.setText(currentProduct.getImage());
+                    edtDesc.setText(currentProduct.getDescription());
+                    edtDescEn.setText(currentProduct.getDescriptionEn());
+                    edtCategoryId.setText(String.valueOf(currentProduct.getCategory_id()));
+                });
+            }
+        }).start();
     }
 
     private void saveProduct() {
         String name = edtName.getText().toString().trim();
+        String nameEn = edtNameEn.getText().toString().trim();
         String priceStr = edtPrice.getText().toString().trim();
         String img = edtImage.getText().toString().trim();
         String desc = edtDesc.getText().toString().trim();
+        String descEn = edtDescEn.getText().toString().trim();
         String catIdStr = edtCategoryId.getText().toString().trim();
 
         if (name.isEmpty() || priceStr.isEmpty() || catIdStr.isEmpty()) {
@@ -78,27 +86,42 @@ public class EditProductActivity extends AppCompatActivity {
         int catId = Integer.parseInt(catIdStr);
 
         AppDatabase db = AppDatabase.getInstance(this);
-        if (productId == -1) {
-            Product p = new Product(catId, name, price, img, desc);
-            db.shopDao().insertProduct(p);
-            ToastUtil.showCustomToast(this, "Thêm sản phẩm thành công");
-        } else {
-            currentProduct.setName(name);
-            currentProduct.setPrice(price);
-            currentProduct.setImage(img);
-            currentProduct.setDescription(desc);
-            currentProduct.setCategory_id(catId);
-            db.shopDao().updateProduct(currentProduct);
-            ToastUtil.showCustomToast(this, "Cập nhật thành công");
-        }
-        finish();
+        new Thread(() -> {
+            if (productId == -1) {
+                Product p = new Product(catId, name, price, img, desc);
+                p.setNameEn(nameEn);
+                p.setDescriptionEn(descEn);
+                db.shopDao().insertProduct(p);
+                runOnUiThread(() -> {
+                    ToastUtil.showCustomToast(this, "Thêm sản phẩm thành công");
+                    finish();
+                });
+            } else {
+                currentProduct.setName(name);
+                currentProduct.setNameEn(nameEn);
+                currentProduct.setPrice(price);
+                currentProduct.setImage(img);
+                currentProduct.setDescription(desc);
+                currentProduct.setDescriptionEn(descEn);
+                currentProduct.setCategory_id(catId);
+                db.shopDao().updateProduct(currentProduct);
+                runOnUiThread(() -> {
+                    ToastUtil.showCustomToast(this, "Cập nhật thành công");
+                    finish();
+                });
+            }
+        }).start();
     }
 
     private void deleteProduct() {
         if (currentProduct != null) {
-            AppDatabase.getInstance(this).shopDao().deleteProduct(currentProduct);
-            ToastUtil.showCustomToast(this, "Đã xóa sản phẩm");
-            finish();
+            new Thread(() -> {
+                AppDatabase.getInstance(this).shopDao().deleteProduct(currentProduct);
+                runOnUiThread(() -> {
+                    ToastUtil.showCustomToast(this, "Đã xóa sản phẩm");
+                    finish();
+                });
+            }).start();
         }
     }
 }

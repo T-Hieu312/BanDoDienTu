@@ -17,7 +17,7 @@ import com.example.bandodientu.model.Product;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CategoryProductsActivity extends AppCompatActivity {
+public class CategoryProductsActivity extends BaseActivity {
 
     private RecyclerView rvProducts;
     private ProductAdapter adapter;

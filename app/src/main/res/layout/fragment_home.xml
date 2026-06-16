@@ -1,153 +1,173 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFFFFF">
 
-    <LinearLayout
-        android:orientation="vertical"
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        app:elevation="0dp">
 
-        <!-- HEADER SEARCH -->
-        <RelativeLayout
+        <com.google.android.material.appbar.CollapsingToolbarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="60dp"
-            android:paddingHorizontal="10dp"
-            android:paddingBottom="10dp"
-            android:background="#003399">
-            <EditText
-                android:id="@+id/edtSearch"
+            app:layout_scrollFlags="scroll">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_toStartOf="@id/imgNotify"
-                android:hint="may lanh"
-                android:background="@drawable/bg_search"
-                android:paddingHorizontal="15dp"
-                android:paddingVertical="10dp"
-                android:drawableStart="@android:drawable/ic_menu_search"
-                android:drawablePadding="10dp"
-                android:textSize="14sp"
-                android:layout_marginEnd="10dp"
-                android:importantForAutofill="no"
-                android:inputType="text"/>
+                android:orientation="vertical">
 
-            <ImageView
-                android:id="@+id/imgNotify"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:layout_alignParentEnd="true"
-                android:layout_marginTop="10dp"
-                android:layout_centerHorizontal="true"
-                android:src="@android:drawable/ic_popup_reminder"
-                app:tint="#FFFFFF"
-                android:contentDescription="Notifications"/>
-        </RelativeLayout>
+                <!-- HEADER SEARCH -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="60dp"
+                    android:paddingHorizontal="10dp"
+                    android:paddingBottom="10dp"
+                    android:background="#003399">
+                    <EditText
+                        android:id="@+id/edtSearch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_toStartOf="@id/imgNotify"
+                        android:hint="@string/search_hint"
+                        android:background="@drawable/bg_search"
+                        android:paddingHorizontal="15dp"
+                        android:paddingVertical="10dp"
+                        android:drawableStart="@android:drawable/ic_menu_search"
+                        android:drawablePadding="10dp"
+                        android:textSize="14sp"
+                        android:layout_marginEnd="10dp"
+                        android:importantForAutofill="no"
+                        android:focusable="false"
+                        android:inputType="text"/>
 
-        <!-- BANNER -->
-        <androidx.cardview.widget.CardView
+                    <ImageView
+                        android:id="@+id/imgNotify"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginTop="10dp"
+                        android:layout_centerHorizontal="true"
+                        android:src="@android:drawable/ic_popup_reminder"
+                        app:tint="#FFFFFF"
+                        android:contentDescription="@string/notifications"/>
+                </RelativeLayout>
+
+                <!-- BANNER -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:layout_margin="10dp"
+                    app:cardCornerRadius="12dp">
+                    <ImageView
+                        android:id="@+id/banner"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/img"
+                        android:contentDescription="Banner"/>
+                </androidx.cardview.widget.CardView>
+
+                <!-- CATEGORIES -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvCategories"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="3dp"
+                    android:clipToPadding="false"/>
+
+                <!-- FLASH SALE SECTION -->
+                <LinearLayout
+                    android:id="@+id/layoutFlashSaleHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="10dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/flash_sale"
+                        android:textStyle="bold"
+                        android:textSize="18sp"
+                        android:textColor="#000000"/>
+
+                    <TextView
+                        android:id="@+id/txtHour"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="00"
+                        android:background="#FF4D4D"
+                        android:textColor="#FFFFFF"
+                        android:paddingHorizontal="4dp"
+                        android:layout_marginStart="10dp"
+                        android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" : "/>
+                    <TextView
+                        android:id="@+id/txtMinute"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="00"
+                        android:background="#FF4D4D"
+                        android:textColor="#FFFFFF"
+                        android:paddingHorizontal="4dp"
+                        android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" : "/>
+                    <TextView
+                        android:id="@+id/txtSecond"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="00"
+                        android:background="#FF4D4D"
+                        android:textColor="#FFFFFF"
+                        android:paddingHorizontal="4dp"
+                        android:textStyle="bold"/>
+
+                    <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+
+                    <TextView
+                        android:id="@+id/txtSeeAllFlash"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/see_all"
+                        android:textColor="#003399"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvFlashSale"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="5dp"
+                    android:clipToPadding="false"/>
+            </LinearLayout>
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+
+        <!-- Fixed Space to push the header down 50dp -->
+        <View
             android:layout_width="match_parent"
-            android:layout_height="180dp"
-            android:layout_margin="10dp"
-            app:cardCornerRadius="12dp">
-            <ImageView
-                android:id="@+id/banner"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="centerCrop"
-                android:src="@drawable/img"
-                android:contentDescription="Promotional Banner"/>
-        </androidx.cardview.widget.CardView>
+            android:layout_height="50dp"
+            android:background="#FFFFFF" />
 
-        <!-- CATEGORIES -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvCategories"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingHorizontal="3dp"
-            android:clipToPadding="false"/>
-
-        <!-- FLASH SALE SECTION -->
+        <!-- STICKY TOP SELLING HEADER -->
         <LinearLayout
-            android:id="@+id/layoutFlashSaleHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:padding="10dp"
+            android:background="#FFFFFF"
             android:gravity="center_vertical">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🔥 Flash Sale"
-                android:textStyle="bold"
-                android:textSize="18sp"
-                android:textColor="#000000"/>
-
-            <!-- Countdown placeholders -->
-            <TextView
-                android:id="@+id/txtHour"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="00"
-                android:background="#FF4D4D"
-                android:textColor="#FFFFFF"
-                android:paddingHorizontal="4dp"
-                android:layout_marginStart="10dp"
-                android:textStyle="bold"/>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" : "/>
-            <TextView
-                android:id="@+id/txtMinute"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="00"
-                android:background="#FF4D4D"
-                android:textColor="#FFFFFF"
-                android:paddingHorizontal="4dp"
-                android:textStyle="bold"/>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" : "/>
-            <TextView
-                android:id="@+id/txtSecond"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="00"
-                android:background="#FF4D4D"
-                android:textColor="#FFFFFF"
-                android:paddingHorizontal="4dp"
-                android:textStyle="bold"/>
-
-            <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
-
-            <TextView
-                android:id="@+id/txtSeeAllFlash"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Xem tất cả >"
-                android:textColor="#003399"
-                android:textSize="12sp"/>
-        </LinearLayout>
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvFlashSale"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingHorizontal="5dp"
-            android:clipToPadding="false"/>
-
-        <!-- TOP SELLING SECTION -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:padding="10dp"
-            android:gravity="center_vertical"
-            android:layout_marginTop="10dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="🏆 Top bán chạy"
+                android:text="@string/top_selling"
                 android:textStyle="bold"
                 android:textSize="18sp"
                 android:textColor="#000000"/>
@@ -158,19 +178,19 @@
                 android:id="@+id/txtSeeAllTop"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Xem tất cả >"
+                android:text="@string/see_all"
                 android:textColor="#003399"
                 android:textSize="12sp"/>
         </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvTop"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingHorizontal="5dp"
-            android:clipToPadding="false"
-            android:layout_marginBottom="20dp"/>
+    <!-- CONTENT BELOW STICKY HEADER -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvTop"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingHorizontal="5dp"
+        android:clipToPadding="false"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
 
-    </LinearLayout>
-
-</ScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -21,7 +21,7 @@ import com.example.bandodientu.util.ToastUtil;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CheckoutActivity extends AppCompatActivity {
+public class CheckoutActivity extends BaseActivity {
 
     private RecyclerView rvProducts;
     private TextView txtSubtotal, txtTotal, txtProductCount;

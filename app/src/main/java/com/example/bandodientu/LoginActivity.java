@@ -7,13 +7,11 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import com.example.bandodientu.database.AppDatabase;
 import com.example.bandodientu.model.User;
 import com.example.bandodientu.util.ToastUtil;
 
-public class LoginActivity extends AppCompatActivity {
+public class LoginActivity extends BaseActivity {
 
     private EditText edtEmail, edtPassword;
     private Button btnLogin;
@@ -22,6 +20,16 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Auto login check or session recovery
+        SharedPreferences pref = getSharedPreferences("USER_INFO", MODE_PRIVATE);
+        int userId = pref.getInt("user_id", -1);
+        if (userId != -1) {
+            startActivity(new Intent(LoginActivity.this, MainActivity.class));
+            finish();
+            return;
+        }
+
         setContentView(R.layout.activity_login);
 
         edtEmail = findViewById(R.id.edtEmail);
@@ -41,7 +49,6 @@ public class LoginActivity extends AppCompatActivity {
             User user = AppDatabase.getInstance(this).shopDao().login(email, password);
             if (user != null) {
                 // Lưu session
-                SharedPreferences pref = getSharedPreferences("USER_INFO", MODE_PRIVATE);
                 SharedPreferences.Editor editor = pref.edit();
                 editor.putInt("user_id", user.user_id);
                 editor.putString("full_name", user.full_name);

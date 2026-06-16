@@ -5,13 +5,14 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.bandodientu.CategoryProductsActivity;
 import com.example.bandodientu.R;
 import com.example.bandodientu.SearchActivity;
 import com.example.bandodientu.adapter.CategoryAdapter;
@@ -24,7 +25,9 @@ import java.util.List;
 
 public class CategoryFragment extends Fragment {
 
-    private RecyclerView rvSidebar, rvSubcategories, rvRecommended;
+    private RecyclerView rvMainCategories, rvSubcategories, rvRecommended;
+    private TextView txtHeaderName, txtHeaderCount, txtViewAll;
+    private Category selectedCategory;
 
     public CategoryFragment() {
     }
@@ -34,31 +37,87 @@ public class CategoryFragment extends Fragment {
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_category, container, false);
 
-        rvSidebar = view.findViewById(R.id.rvSidebar);
-        rvSubcategories = view.findViewById(R.id.rvSubcategories);
-        rvRecommended = view.findViewById(R.id.rvRecommended);
+        initViews(view);
+        loadCategories();
+        loadRecommended();
 
-        EditText edtSearch = view.findViewById(R.id.edtSearchCategory);
-        edtSearch.setOnClickListener(v -> {
-            startActivity(new Intent(getActivity(), SearchActivity.class));
-        });
-
-        AppDatabase db = AppDatabase.getInstance(getContext());
-        List<Category> categories = db.shopDao().getAllCategories();
-        List<Product> products = db.shopDao().getAllProducts();
-
-        // Sidebar
-        rvSidebar.setLayoutManager(new LinearLayoutManager(getContext()));
-        rvSidebar.setAdapter(new CategoryAdapter(categories));
-
-        // Subcategories (Mocking with the same list for UI)
-        rvSubcategories.setLayoutManager(new GridLayoutManager(getContext(), 3));
-        rvSubcategories.setAdapter(new CategoryAdapter(categories));
-
-        // Recommended
-        rvRecommended.setLayoutManager(new GridLayoutManager(getContext(), 2));
-        rvRecommended.setAdapter(new ProductAdapter(products));
+        view.findViewById(R.id.edtSearchCategory).setOnClickListener(v -> 
+            startActivity(new Intent(getActivity(), SearchActivity.class)));
 
         return view;
+    }
+
+    private void initViews(View view) {
+        rvMainCategories = view.findViewById(R.id.rvMainCategories);
+        rvSubcategories = view.findViewById(R.id.rvSubcategories);
+        rvRecommended = view.findViewById(R.id.rvRecommended);
+        txtHeaderName = view.findViewById(R.id.txtHeaderName);
+        txtHeaderCount = view.findViewById(R.id.txtHeaderCount);
+        txtViewAll = view.findViewById(R.id.txtViewAllInCategory);
+    }
+
+    private void loadCategories() {
+        new Thread(() -> {
+            AppDatabase db = AppDatabase.getInstance(getContext());
+            List<Category> categories = db.shopDao().getAllCategories();
+            
+            if (getActivity() != null) {
+                getActivity().runOnUiThread(() -> {
+                    CategoryAdapter adapter = new CategoryAdapter(categories, category -> {
+                        selectedCategory = category;
+                        updateSubcategoryUI();
+                    });
+                    adapter.setVerticalMode(true);
+                    rvMainCategories.setLayoutManager(new LinearLayoutManager(getContext()));
+                    rvMainCategories.setAdapter(adapter);
+
+                    if (!categories.isEmpty()) {
+                        selectedCategory = categories.get(0);
+                        updateSubcategoryUI();
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private void updateSubcategoryUI() {
+        if (selectedCategory == null) return;
+
+        txtHeaderName.setText(selectedCategory.name);
+        txtHeaderCount.setText(getString(R.string.cat_count_format, 5));
+        txtViewAll.setText(getString(R.string.view_all_in_cat_format, selectedCategory.name));
+        
+        txtViewAll.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), CategoryProductsActivity.class);
+            intent.putExtra("category_id", selectedCategory.category_id);
+            intent.putExtra("category_name", selectedCategory.name);
+            startActivity(intent);
+        });
+
+        new Thread(() -> {
+            AppDatabase db = AppDatabase.getInstance(getContext());
+            List<Category> subCats = db.shopDao().getAllCategories(); 
+            if (getActivity() != null) {
+                getActivity().runOnUiThread(() -> {
+                    CategoryAdapter subAdapter = new CategoryAdapter(subCats, null);
+                    subAdapter.setGridMode(true);
+                    rvSubcategories.setLayoutManager(new GridLayoutManager(getContext(), 3));
+                    rvSubcategories.setAdapter(subAdapter);
+                });
+            }
+        }).start();
+    }
+
+    private void loadRecommended() {
+        new Thread(() -> {
+            List<Product> products = AppDatabase.getInstance(getContext()).shopDao().getAllProducts();
+            if (getActivity() != null) {
+                getActivity().runOnUiThread(() -> {
+                    ProductAdapter adapter = new ProductAdapter(products);
+                    rvRecommended.setLayoutManager(new GridLayoutManager(getContext(), 2));
+                    rvRecommended.setAdapter(adapter);
+                });
+            }
+        }).start();
     }
 }

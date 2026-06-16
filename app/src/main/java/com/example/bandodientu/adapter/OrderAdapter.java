@@ -56,9 +56,12 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.ViewHolder> 
             holder.status.setText("Chờ xác nhận");
             holder.status.setTextColor(android.graphics.Color.parseColor("#FFA500"));
         } else if (o.status == 2) {
+            holder.status.setText("Chờ lấy hàng");
+            holder.status.setTextColor(android.graphics.Color.parseColor("#4285F4"));
+        } else if (o.status == 3) {
             holder.status.setText("Đang giao");
             holder.status.setTextColor(android.graphics.Color.parseColor("#0066FF"));
-        } else if (o.status == 3) {
+        } else if (o.status == 4) {
             holder.status.setText("Đã giao");
             holder.status.setTextColor(android.graphics.Color.parseColor("#009933"));
         } else if (o.status == -1) {

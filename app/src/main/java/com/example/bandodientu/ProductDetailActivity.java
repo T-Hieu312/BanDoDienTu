@@ -13,9 +13,6 @@ import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
-
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.bumptech.glide.Glide;
 import com.example.bandodientu.database.AppDatabase;
@@ -23,16 +20,18 @@ import com.example.bandodientu.model.Order;
 import com.example.bandodientu.model.OrderDetail;
 import com.example.bandodientu.model.Product;
 import com.example.bandodientu.model.Wishlist;
-
-import java.util.List;
-
+import com.example.bandodientu.util.LangHelper;
+import com.example.bandodientu.util.LocaleHelper;
 import com.example.bandodientu.util.ProductPriceUtil;
 import com.example.bandodientu.util.ToastUtil;
 
-public class ProductDetailActivity extends AppCompatActivity {
+import java.util.List;
+
+public class ProductDetailActivity extends BaseActivity {
 
     private ImageView imgProduct;
     private TextView txtName, txtPrice, txtDesc, txtOldPrice, txtSubtotal, txtDiscountPercent;
+    private TextView txtProductId;
     private View layoutDiscount;
     private Button btnAddToCart, btnBuyNow;
     private ImageButton btnBack, btnShare, btnWishlistTop, btnCartTop;
@@ -48,12 +47,15 @@ public class ProductDetailActivity extends AppCompatActivity {
         initViews();
 
         productId = getIntent().getIntExtra("product_id", -1);
-        currentProduct = AppDatabase.getInstance(this).shopDao().getProductById(productId);
-
-        if (currentProduct != null) {
-            displayProductDetails();
-            updateWishlistIcon();
-        }
+        new Thread(() -> {
+            currentProduct = AppDatabase.getInstance(this).shopDao().getProductById(productId);
+            if (currentProduct != null) {
+                runOnUiThread(() -> {
+                    displayProductDetails();
+                    updateWishlistIcon();
+                });
+            }
+        }).start();
 
         setupClickListeners();
     }
@@ -78,6 +80,7 @@ public class ProductDetailActivity extends AppCompatActivity {
         layoutDiscount = findViewById(R.id.layoutDiscount);
         txtDesc = findViewById(R.id.txtDescription);
         txtSubtotal = findViewById(R.id.txtSubtotal);
+        txtProductId = findViewById(R.id.txtProductId);
 
         btnAddToCart = findViewById(R.id.btnAddToCart);
         btnBuyNow = findViewById(R.id.btnBuyNow);
@@ -89,14 +92,15 @@ public class ProductDetailActivity extends AppCompatActivity {
     }
 
     private void displayProductDetails() {
-        txtName.setText(currentProduct.getName());
-        txtDesc.setText(currentProduct.getDescription());
+        String lang = LocaleHelper.getLanguage(this);
+        txtName.setText(LangHelper.getName(currentProduct, lang));
+        txtDesc.setText(LangHelper.getDescription(currentProduct, lang));
         
-        // Consistent Dynamic Pricing Logic using Shared Utility
         ProductPriceUtil.PriceInfo priceInfo = ProductPriceUtil.getPriceInfo(currentProduct.getProduct_id(), currentProduct.getPrice());
 
         txtPrice.setText(priceInfo.formattedCurrentPrice);
-        txtSubtotal.setText("Tạm tính: " + priceInfo.formattedCurrentPrice);
+        txtSubtotal.setText(getString(R.string.subtotal_label) + " " + priceInfo.formattedCurrentPrice);
+        txtProductId.setText(getString(R.string.product_id_label) + " " + (100000 + currentProduct.getProduct_id()));
 
         if (priceInfo.isDiscounted) {
             layoutDiscount.setVisibility(View.VISIBLE);
@@ -117,26 +121,20 @@ public class ProductDetailActivity extends AppCompatActivity {
             Intent intent = new Intent(Intent.ACTION_SEND);
             intent.setType("text/plain");
             intent.putExtra(Intent.EXTRA_SUBJECT, currentProduct.getName());
-            intent.putExtra(Intent.EXTRA_TEXT, "Xem sản phẩm này: " + currentProduct.getName());
-            startActivity(Intent.createChooser(intent, "Chia sẻ sản phẩm"));
+            intent.putExtra(Intent.EXTRA_TEXT, "Check out this product: " + currentProduct.getName());
+            startActivity(Intent.createChooser(intent, "Share product"));
         });
 
-        btnAddToCart.setOnClickListener(v -> addToCart(false));
+        btnAddToCart.setOnClickListener(v -> addToCart());
         
         btnBuyNow.setOnClickListener(v -> {
-            // Direct Purchase bypasses the cart DB for now
             Intent intent = new Intent(this, CheckoutActivity.class);
             intent.putExtra("direct_product_id", productId);
             startActivity(intent);
         });
 
-        btnWishlistTop.setOnClickListener(v -> {
-            toggleWishlist();
-        });
-
-        btnCartTop.setOnClickListener(v -> {
-            finish(); 
-        });
+        btnWishlistTop.setOnClickListener(v -> toggleWishlist());
+        btnCartTop.setOnClickListener(v -> finish());
     }
 
     private void toggleWishlist() {
@@ -144,83 +142,94 @@ public class ProductDetailActivity extends AppCompatActivity {
         int userId = pref.getInt("user_id", -1);
 
         if (userId == -1) {
-            ToastUtil.showCustomToast(this, "Vui lòng đăng nhập để lưu yêu thích");
+            ToastUtil.showCustomToast(this, "Please sign in to save wishlist");
             return;
         }
 
-        AppDatabase db = AppDatabase.getInstance(this);
-        Wishlist item = db.shopDao().getWishlistItem(userId, productId);
+        new Thread(() -> {
+            AppDatabase db = AppDatabase.getInstance(this);
+            Wishlist item = db.shopDao().getWishlistItem(userId, productId);
 
-        if (item == null) {
-            Wishlist newItem = new Wishlist();
-            newItem.userId = userId;
-            newItem.productId = productId;
-            db.shopDao().insertWishlist(newItem);
-            btnWishlistTop.setImageResource(android.R.drawable.btn_star_big_on);
-            ToastUtil.showCustomToast(this, "Đã thêm vào yêu thích");
-        } else {
-            db.shopDao().deleteWishlist(userId, productId);
-            btnWishlistTop.setImageResource(android.R.drawable.btn_star_big_off);
-            ToastUtil.showCustomToast(this, "Đã xóa khỏi yêu thích");
-        }
+            if (item == null) {
+                Wishlist newItem = new Wishlist();
+                newItem.userId = userId;
+                newItem.productId = productId;
+                db.shopDao().insertWishlist(newItem);
+                runOnUiThread(() -> {
+                    btnWishlistTop.setImageResource(android.R.drawable.btn_star_big_on);
+                    ToastUtil.showCustomToast(this, "Added to wishlist");
+                });
+            } else {
+                db.shopDao().deleteWishlist(userId, productId);
+                runOnUiThread(() -> {
+                    btnWishlistTop.setImageResource(android.R.drawable.btn_star_big_off);
+                    ToastUtil.showCustomToast(this, "Removed from wishlist");
+                });
+            }
+        }).start();
     }
 
     private void updateWishlistIcon() {
         SharedPreferences pref = getSharedPreferences("USER_INFO", MODE_PRIVATE);
         int userId = pref.getInt("user_id", -1);
         if (userId != -1) {
-            Wishlist item = AppDatabase.getInstance(this).shopDao().getWishlistItem(userId, productId);
-            if (item != null) {
-                btnWishlistTop.setImageResource(android.R.drawable.btn_star_big_on);
-            } else {
-                btnWishlistTop.setImageResource(android.R.drawable.btn_star_big_off);
-            }
+            new Thread(() -> {
+                Wishlist item = AppDatabase.getInstance(this).shopDao().getWishlistItem(userId, productId);
+                runOnUiThread(() -> {
+                    if (item != null) {
+                        btnWishlistTop.setImageResource(android.R.drawable.btn_star_big_on);
+                    } else {
+                        btnWishlistTop.setImageResource(android.R.drawable.btn_star_big_off);
+                    }
+                });
+            }).start();
         }
     }
 
-    private void addToCart(boolean isBuyNow) {
+    private void addToCart() {
         SharedPreferences pref = getSharedPreferences("USER_INFO", MODE_PRIVATE);
         int userId = pref.getInt("user_id", -1);
 
         if (userId == -1) {
-            ToastUtil.showCustomToast(this, "Vui lòng đăng nhập");
+            ToastUtil.showCustomToast(this, "Please sign in");
             return;
         }
 
-        AppDatabase db = AppDatabase.getInstance(this);
-        Order cart = db.shopDao().getCurrentCart(userId);
+        new Thread(() -> {
+            AppDatabase db = AppDatabase.getInstance(this);
+            Order cart = db.shopDao().getCurrentCart(userId);
 
-        if (cart == null) {
-            cart = new Order();
-            cart.user_id = userId;
-            cart.status = 0; // Giỏ hàng
-            cart.total_amount = 0;
-            db.shopDao().insertOrder(cart);
-            cart = db.shopDao().getCurrentCart(userId);
-        }
-
-        // Kiểm tra xem sản phẩm đã có trong giỏ hàng chưa
-        List<OrderDetail> details = db.shopDao().getOrderDetails(cart.order_id);
-        OrderDetail existingDetail = null;
-        for (OrderDetail detail : details) {
-            if (detail.product_id == productId) {
-                existingDetail = detail;
-                break;
+            if (cart == null) {
+                cart = new Order();
+                cart.user_id = userId;
+                cart.status = 0; 
+                cart.total_amount = 0;
+                db.shopDao().insertOrder(cart);
+                cart = db.shopDao().getCurrentCart(userId);
             }
-        }
 
-        if (existingDetail != null) {
-            existingDetail.quantity += 1;
-            db.shopDao().updateOrderDetail(existingDetail);
-        } else {
-            OrderDetail detail = new OrderDetail();
-            detail.order_id = cart.order_id;
-            detail.product_id = productId;
-            detail.quantity = 1;
-            detail.price = db.shopDao().getProductById(productId).getPrice();
-            db.shopDao().insertOrderDetail(detail);
-        }
+            List<OrderDetail> details = db.shopDao().getOrderDetails(cart.order_id);
+            OrderDetail existingDetail = null;
+            for (OrderDetail detail : details) {
+                if (detail.product_id == productId) {
+                    existingDetail = detail;
+                    break;
+                }
+            }
 
-        ToastUtil.showCustomToast(this, "Đã thêm vào giỏ hàng thành công!");
+            if (existingDetail != null) {
+                existingDetail.quantity += 1;
+                db.shopDao().updateOrderDetail(existingDetail);
+            } else {
+                OrderDetail detail = new OrderDetail();
+                detail.order_id = cart.order_id;
+                detail.product_id = productId;
+                detail.quantity = 1;
+                detail.price = currentProduct.getPrice();
+                db.shopDao().insertOrderDetail(detail);
+            }
+
+            runOnUiThread(() -> ToastUtil.showCustomToast(this, "Added to cart successfully!"));
+        }).start();
     }
 }

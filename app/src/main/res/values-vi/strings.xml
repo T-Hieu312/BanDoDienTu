@@ -1,0 +1,194 @@
+<resources>
+    <string name="app_name">BanDoDienTu</string>
+
+    <!-- Auth -->
+    <string name="sign_in">Đăng nhập</string>
+    <string name="sign_up">Đăng ký</string>
+    <string name="login_title">ĐĂNG NHẬP</string>
+    <string name="register_title">TẠO TÀI KHOẢN</string>
+    <string name="email_hint">Email</string>
+    <string name="password_hint">Mật khẩu</string>
+    <string name="full_name_hint">Họ và tên</string>
+    <string name="phone_hint">Số điện thoại</string>
+    <string name="address_hint">Địa chỉ</string>
+    <string name="no_account">Chưa có tài khoản? Đăng ký ngay</string>
+    <string name="already_account">Đã có tài khoản? Đăng nhập</string>
+    <string name="skip">Bỏ qua</string>
+    <string name="login_success">Đăng nhập thành công</string>
+    <string name="register_success">Đăng ký thành công</string>
+    <string name="auth_error">Sai email hoặc mật khẩu</string>
+    <string name="auth_missing_fields">Vui lòng nhập đầy đủ thông tin</string>
+    <string name="please_sign_in_to_save_wishlist">Vui lòng đăng nhập để lưu yêu thích</string>
+    <string name="please_sign_in">Vui lòng đăng nhập</string>
+
+    <!-- Home -->
+    <string name="search_hint">Tìm sản phẩm…</string>
+    <string name="flash_sale">🔥 Flash Sale</string>
+    <string name="top_selling">🏆 Top Bán Chạy</string>
+    <string name="see_all">Xem tất cả ></string>
+    <string name="notifications">Thông báo</string>
+
+    <!-- Bottom Nav -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_category">Danh mục</string>
+    <string name="nav_favorite">Yêu thích</string>
+    <string name="nav_cart">Giỏ hàng</string>
+    <string name="nav_profile">Tài khoản</string>
+    <string name="nav_admin_dashboard">Dashboard</string>
+    <string name="nav_admin_products">Sản phẩm</string>
+
+    <!-- Categories -->
+    <string name="cat_electronics">Điện tử</string>
+    <string name="cat_refrigeration">Điện lạnh</string>
+    <string name="cat_appliances">Gia dụng</string>
+    <string name="cat_furniture">Nội thất</string>
+    <string name="cat_others">Sản phẩm khác</string>
+    <string name="view_all_cat">Xem tất cả sản phẩm %s ></string>
+    <string name="recommended">Có thể bạn thích</string>
+    <string name="category_icon">Biểu tượng danh mục</string>
+
+    <!-- Cart -->
+    <string name="cart_title">GIỎ HÀNG CỦA BẠN</string>
+    <string name="cart_empty">Giỏ hàng trống</string>
+    <string name="cart_empty_sub">Hãy thêm sản phẩm vào giỏ hàng để mua sắm</string>
+    <string name="free_shipping">Miễn phí\nvận chuyển</string>
+    <string name="genuine_goods">Hàng\nchính hãng</string>
+    <string name="easy_return">Đổi trả\ndễ dàng</string>
+    <string name="checkout">THANH TOÁN</string>
+    <string name="total_amount_label">Tổng tiền:</string>
+    <string name="view_purchase_history">Xem lịch sử mua hàng ></string>
+    <string name="suggestions">Gợi ý cho bạn</string>
+    <string name="checkout_btn">THANH TOÁN</string>
+    <string name="cart_is_empty_toast">Giỏ hàng trống</string>
+    <string name="payment_success_toast">Thanh toán thành công!</string>
+
+    <!-- Profile -->
+    <string name="greeting">Chào mừng bạn!</string>
+    <string name="profile_login_btn">Đăng nhập / Đăng ký →</string>
+    <string name="logout">Đăng xuất</string>
+    <string name="logout_success">Đã đăng xuất thành công</string>
+    <string name="my_orders">Đơn hàng của tôi</string>
+    <string name="view_order_history">Xem lịch sử mua hàng ></string>
+    <string name="status_pending">Xác nhận</string>
+    <string name="status_pickup">Lấy hàng</string>
+    <string name="status_shipping">Giao hàng</string>
+    <string name="status_rate">Đánh giá</string>
+    <string name="your_wallet_label">Ví của bạn</string>
+    <string name="shopping_support">HỖ TRỢ MUA SẮM</string>
+    <string name="guide_online">Hướng dẫn mua online</string>
+    <string name="payment_method">Phương thức thanh toán</string>
+    <string name="bank_info">Thông tin chuyển khoản</string>
+    <string name="return_policy">Đổi trả, bảo hành</string>
+    <string name="delivery_install">Giao hàng, lắp đặt</string>
+    <string name="policies">CHÍNH SÁCH</string>
+    <string name="terms_of_use">Điều khoản sử dụng</string>
+    <string name="change_language">Đổi ngôn ngữ</string>
+    <string name="lang_confirm_title">Đổi ngôn ngữ</string>
+    <string name="lang_confirm_msg">Bạn có chắc chắn muốn đổi sang Tiếng Anh và khởi động lại ứng dụng?</string>
+    <string name="confirm_yes">Xác nhận</string>
+    <string name="confirm_no">Hủy</string>
+    <string name="please_sign_in_to_view_wallet">Vui lòng đăng nhập để xem ví</string>
+    <string name="feature_in_dev">Tính năng này đang phát triển</string>
+    <string name="dialog_close">Đóng</string>
+
+    <!-- Product Detail -->
+    <string name="add_to_cart_btn">THÊM GIỎ HÀNG</string>
+    <string name="buy_now_btn">MUA NGAY</string>
+    <string name="product_id_label">Mã sản phẩm:</string>
+    <string name="variants">Phiên bản:</string>
+    <string name="subtotal_label">Tạm tính:</string>
+    <string name="in_stock">● Còn Hàng</string>
+    <string name="added_to_cart">Đã thêm vào giỏ hàng thành công!</string>
+    <string name="added_to_wishlist">Đã thêm vào yêu thích</string>
+    <string name="removed_from_wishlist">Đã xóa khỏi yêu thích</string>
+    <string name="share_product">Chia sẻ sản phẩm</string>
+    <string name="check_out_this_product">Xem sản phẩm này: %s</string>
+    <string name="going_to_cart">Đang đi tới giỏ hàng...</string>
+
+    <!-- Checkout -->
+    <string name="checkout_header">Đặt hàng</string>
+    <string name="receiving_method">Phương thức nhận hàng</string>
+    <string name="home_delivery">Giao hàng tận nơi</string>
+    <string name="shipping_address">Địa chỉ giao hàng</string>
+    <string name="address_input_hint">Nhập địa chỉ nhận hàng...</string>
+    <string name="order_note_hint">Ghi chú đơn hàng (nếu có)...</string>
+    <string name="buyer_info">Người mua</string>
+    <string name="payment_header">Thanh toán</string>
+    <string name="cod_label">Thanh toán khi nhận hàng (COD)</string>
+    <string name="order_summary">Tóm tắt đơn hàng</string>
+    <string name="shipping_fee_label">Phí vận chuyển</string>
+    <string name="order_confirm_btn">Đặt hàng • %s</string>
+    <string name="order_success">Đặt hàng thành công!</string>
+    <string name="input_required">Vui lòng nhập đầy đủ thông tin</string>
+    <string name="order_count_format">Sản phẩm (%d)</string>
+
+    <!-- Order Tracking & Detail -->
+    <string name="tracking_header">Theo dõi đơn hàng</string>
+    <string name="no_orders">Chưa có đơn hàng nào</string>
+    <string name="order_detail_header">Chi tiết đơn hàng</string>
+    <string name="order_id_prefix">Đơn hàng #%d</string>
+    <string name="order_date_prefix">Ngày đặt: %s</string>
+    <string name="order_status_prefix">Trạng thái: %s</string>
+    <string name="shipping_info_header">Thông tin giao hàng:</string>
+    <string name="receiver_name">Người nhận: %s</string>
+    <string name="receiver_phone">SĐT: %s</string>
+    <string name="receiver_addr">Địa chỉ: %s</string>
+    <string name="purchased_products">Sản phẩm đã mua</string>
+    <string name="items_total">Tổng tiền hàng</string>
+    <string name="final_payment">Tổng thanh toán</string>
+    <string name="cancel_order_btn">Hủy đơn hàng</string>
+    <string name="cancel_success">Đã hủy đơn hàng thành công</string>
+    <string name="qty_format">Số lượng: %d</string>
+
+    <!-- Status Names -->
+    <string name="status_name_pending">Chờ xác nhận</string>
+    <string name="status_name_pickup">Chờ lấy hàng</string>
+    <string name="status_name_shipping">Đang giao</string>
+    <string name="status_name_delivered">Đã giao</string>
+    <string name="status_name_canceled">Đã hủy</string>
+
+    <!-- Admin -->
+    <string name="admin_panel">Quản trị viên (Admin)</string>
+    <string name="admin_dashboard">Bảng điều khiển Admin</string>
+    <string name="admin_revenue_label">Doanh thu thực tế (Đã giao)</string>
+    <string name="admin_mgmt_title">Hệ thống quản lý</string>
+    <string name="admin_orders">Đơn hàng</string>
+    <string name="admin_products">Sản phẩm</string>
+    <string name="admin_revenue">Doanh thu</string>
+    <string name="admin_settings">Cài đặt</string>
+    <string name="admin_order_pending">Đơn hàng chờ xử lý</string>
+    <string name="admin_prod_list">Danh sách sản phẩm</string>
+    <string name="admin_add_prod">Thêm sản phẩm</string>
+    <string name="admin_edit_prod">Sửa sản phẩm</string>
+    <string name="admin_save_btn">LƯU THAY ĐỔI</string>
+    <string name="admin_delete_btn">XÓA SẢN PHẨM</string>
+    <string name="admin_status_label">Trạng thái:</string>
+    <string name="admin_cancel_btn">Hủy đơn</string>
+    <string name="admin_logout_toast">Đã đăng xuất Admin</string>
+    <string name="admin_prod_added">Thêm sản phẩm thành công</string>
+    <string name="admin_prod_updated">Cập nhật thành công</string>
+    <string name="admin_prod_deleted">Đã xóa sản phẩm</string>
+
+    <!-- Wallet -->
+    <string name="wallet_header">Ví của bạn</string>
+    <string name="available_balance">Số dư khả dụng</string>
+    <string name="top_up">Nạp tiền</string>
+    <string name="history">Lịch sử</string>
+    <string name="wallet_offers">Ưu đãi từ ví</string>
+    <string name="wallet_promo_1">Giảm ngay 50k cho đơn hàng từ 1 triệu</string>
+    <string name="wallet_promo_sub">Áp dụng khi thanh toán bằng Ví của bạn</string>
+    <string name="topup_maintenance">Chức năng nạp tiền đang bảo trì</string>
+    <string name="no_wallet_history">Chưa có lịch sử giao dịch</string>
+
+    <!-- Search -->
+    <string name="search_results">Kết quả tìm kiếm</string>
+    <string name="search_history">Lịch sử tìm kiếm</string>
+    <string name="no_search_results">Không tìm thấy sản phẩm</string>
+    <string name="search_in_cat">Tìm trong %s...</string>
+
+    <string name="no_fav_products">Chưa có sản phẩm yêu thích</string>
+    <string name="no_fav_sub">Nhấn tim trên sản phẩm để lưu vào danh sách yêu thích.</string>
+    <string name="cat_count_format">%d danh mục</string>
+    <string name="view_all_in_cat_format">Xem tất cả sản phẩm %s ></string>
+
+</resources>

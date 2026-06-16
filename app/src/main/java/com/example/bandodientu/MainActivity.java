@@ -7,28 +7,46 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import com.example.bandodientu.fragment.AdminDashboardFragment;
+import com.example.bandodientu.fragment.AdminProductsFragment;
 import com.example.bandodientu.fragment.CartFragment;
 import com.example.bandodientu.fragment.CategoryFragment;
 import com.example.bandodientu.fragment.HomeFragment;
 import com.example.bandodientu.fragment.ProfileFragment;
 import com.example.bandodientu.fragment.WishlistFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.example.bandodientu.util.LocaleHelper;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends BaseActivity {
 
     private BottomNavigationView bottomNav;
+    private int userRole = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        SharedPreferences pref = getSharedPreferences("USER_INFO", MODE_PRIVATE);
+        userRole = pref.getInt("role", 0);
+
         setContentView(R.layout.activity_main);
 
         bottomNav = findViewById(R.id.bottomNav);
+        bottomNav.setItemIconTintList(null); // Force icons to show original colors programmatically
 
-        // Hiển thị HomeFragment mặc định khi mới vào app
+        // Dynamic Menu adjustment for Admin
+        if (userRole == 1) {
+            bottomNav.getMenu().clear();
+            bottomNav.inflateMenu(R.menu.menu_admin);
+        }
+
+        // Hiển thị HomeFragment hoặc Admin Dashboard mặc định
         if (savedInstanceState == null) {
-            loadFragment(new HomeFragment());
+            if (userRole == 1) {
+                loadFragment(new AdminDashboardFragment());
+            } else {
+                loadFragment(new HomeFragment());
+            }
         }
 
         bottomNav.setOnItemSelectedListener(item -> {
@@ -45,6 +63,10 @@ public class MainActivity extends AppCompatActivity {
                 fragment = new CartFragment();
             } else if (itemId == R.id.profile) {
                 fragment = new ProfileFragment();
+            } else if (itemId == R.id.admin_dashboard) {
+                fragment = new AdminDashboardFragment();
+            } else if (itemId == R.id.admin_products) {
+                fragment = new AdminProductsFragment();
             }
 
             return loadFragment(fragment);

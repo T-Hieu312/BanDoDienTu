@@ -126,10 +126,11 @@
                     android:orientation="horizontal">
 
                     <TextView
+                        android:id="@+id/txtProductId"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
-                        android:text="Mã sản phẩm: 123456"
+                        android:text="@string/product_id_label"
                         android:textColor="#999999"
                         android:textSize="12sp" />
 
@@ -213,14 +214,14 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Tạm tính: 2.990.000₫"
+                android:text="@string/subtotal_label"
                 android:textColor="#333333"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="● Còn Hàng"
+                android:text="@string/in_stock"
                 android:textColor="#009933"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -237,7 +238,7 @@
                 android:layout_height="55dp"
                 android:layout_weight="1"
                 android:backgroundTint="#FFCC00"
-                android:text="THÊM GIỎ HÀNG"
+                android:text="@string/add_to_cart_btn"
                 android:textColor="#333333"
                 android:textStyle="bold"
                 app:cornerRadius="8dp" />
@@ -249,7 +250,7 @@
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
                 android:backgroundTint="#CC0000"
-                android:text="MUA NGAY"
+                android:text="@string/buy_now_btn"
                 android:textColor="#FFFFFF"
                 android:textStyle="bold"
                 app:cornerRadius="8dp" />

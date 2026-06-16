@@ -2,18 +2,15 @@ package com.example.bandodientu.fragment;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
 
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
-import android.os.CountDownTimer;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.EditText;
-import android.widget.TextView;
 
 import com.example.bandodientu.CategoryProductsActivity;
 import com.example.bandodientu.R;
@@ -28,93 +25,83 @@ import java.util.List;
 
 public class HomeFragment extends Fragment {
 
-    RecyclerView rvFlash, rvTop, rvCategories;
-    TextView txtHour, txtMinute, txtSecond;
-    CountDownTimer timer;
+    private RecyclerView rvCategories, rvFlashSale, rvTop;
+    private EditText edtSearch;
+    private View btnSeeAllFlash, btnSeeAllTop;
 
     public HomeFragment() {
-        // Required empty public constructor
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-
         View view = inflater.inflate(R.layout.fragment_home, container, false);
 
-        rvFlash = view.findViewById(R.id.rvFlashSale);
-        rvTop = view.findViewById(R.id.rvTop);
-        rvCategories = view.findViewById(R.id.rvCategories);
-        
-        txtHour = view.findViewById(R.id.txtHour);
-        txtMinute = view.findViewById(R.id.txtMinute);
-        txtSecond = view.findViewById(R.id.txtSecond);
-
-        EditText edtSearch = view.findViewById(R.id.edtSearch);
-        edtSearch.setFocusable(false);
-        edtSearch.setOnClickListener(v -> {
-            startActivity(new Intent(getActivity(), SearchActivity.class));
-        });
-
-        view.findViewById(R.id.txtSeeAllFlash).setOnClickListener(v -> {
-            Intent intent = new Intent(getActivity(), CategoryProductsActivity.class);
-            intent.putExtra("category_name", "Flash Sale");
-            startActivity(intent);
-        });
-
-        view.findViewById(R.id.txtSeeAllTop).setOnClickListener(v -> {
-            Intent intent = new Intent(getActivity(), CategoryProductsActivity.class);
-            intent.putExtra("category_name", "Top bán chạy");
-            startActivity(intent);
-        });
-
-        startFlashSaleCountdown();
-
-        AppDatabase db = AppDatabase.getInstance(getContext());
-        List<Product> list = db.shopDao().getAllProducts();
-        List<Category> categories = db.shopDao().getAllCategories();
-
-        // Categories
-        rvCategories.setLayoutManager(new GridLayoutManager(getContext(), 5));
-        rvCategories.setAdapter(new CategoryAdapter(categories));
-
-        // Flash sale
-        rvFlash.setLayoutManager(
-                new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
-        List<Product> flashList = list.size() > 30 ? list.subList(0, 30) : list;
-        rvFlash.setAdapter(new ProductAdapter(flashList));
-
-        // Top
-        rvTop.setLayoutManager(
-                new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
-        rvTop.setAdapter(new ProductAdapter(list));
+        initViews(view);
+        setupSearch();
+        loadData();
 
         return view;
     }
 
-    private void startFlashSaleCountdown() {
-        // Mock: 24h countdown
-        long duration = 24 * 60 * 60 * 1000;
-        timer = new CountDownTimer(duration, 1000) {
-            @Override
-            public void onTick(long millisUntilFinished) {
-                long hours = (millisUntilFinished / (1000 * 60 * 60)) % 24;
-                long minutes = (millisUntilFinished / (1000 * 60)) % 60;
-                long seconds = (millisUntilFinished / 1000) % 60;
-
-                txtHour.setText(String.format("%02d", hours));
-                txtMinute.setText(String.format("%02d", minutes));
-                txtSecond.setText(String.format("%02d", seconds));
-            }
-
-            @Override
-            public void onFinish() {}
-        }.start();
+    private void initViews(View view) {
+        rvCategories = view.findViewById(R.id.rvCategories);
+        rvFlashSale = view.findViewById(R.id.rvFlashSale);
+        rvTop = view.findViewById(R.id.rvTop);
+        edtSearch = view.findViewById(R.id.edtSearch);
+        btnSeeAllFlash = view.findViewById(R.id.txtSeeAllFlash);
+        btnSeeAllTop = view.findViewById(R.id.txtSeeAllTop);
     }
 
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        if (timer != null) timer.cancel();
+    private void setupSearch() {
+        edtSearch.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), SearchActivity.class);
+            startActivity(intent);
+        });
+
+        if (btnSeeAllFlash != null) {
+            btnSeeAllFlash.setOnClickListener(v -> {
+                Intent intent = new Intent(getActivity(), CategoryProductsActivity.class);
+                intent.putExtra("category_name", getString(R.string.flash_sale));
+                startActivity(intent);
+            });
+        }
+
+        if (btnSeeAllTop != null) {
+            btnSeeAllTop.setOnClickListener(v -> {
+                Intent intent = new Intent(getActivity(), CategoryProductsActivity.class);
+                intent.putExtra("category_name", getString(R.string.top_selling));
+                startActivity(intent);
+            });
+        }
+    }
+
+    private void loadData() {
+        new Thread(() -> {
+            AppDatabase db = AppDatabase.getInstance(getContext());
+            List<Category> categories = db.shopDao().getAllCategories();
+            List<Product> products = db.shopDao().getAllProducts();
+
+            if (getActivity() != null) {
+                getActivity().runOnUiThread(() -> {
+                    CategoryAdapter catAdapter = new CategoryAdapter(categories, category -> {
+                        Intent intent = new Intent(getActivity(), CategoryProductsActivity.class);
+                        intent.putExtra("category_id", category.category_id);
+                        intent.putExtra("category_name", category.name);
+                        startActivity(intent);
+                    });
+                    rvCategories.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
+                    rvCategories.setAdapter(catAdapter);
+
+                    ProductAdapter flashSaleAdapter = new ProductAdapter(products);
+                    rvFlashSale.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
+                    rvFlashSale.setAdapter(flashSaleAdapter);
+
+                    ProductAdapter topAdapter = new ProductAdapter(products);
+                    rvTop.setLayoutManager(new GridLayoutManager(getContext(), 2));
+                    rvTop.setAdapter(topAdapter);
+                });
+            }
+        }).start();
     }
 }
