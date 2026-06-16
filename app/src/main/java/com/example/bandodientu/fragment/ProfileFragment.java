@@ -9,13 +9,14 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
 import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
 import com.example.bandodientu.AdminActivity;
+import com.example.bandodientu.ChangePasswordActivity;
+import com.example.bandodientu.EditProfileActivity;
 import com.example.bandodientu.LoginActivity;
 import com.example.bandodientu.OrderTrackingActivity;
 import com.example.bandodientu.R;
@@ -28,7 +29,7 @@ public class ProfileFragment extends Fragment {
     private TextView txtName, txtEmail;
     private TextView badgePending, badgeShipping, badgeRate;
     private Button btnLogout;
-    private View btnAdminPanel, btnHotline;
+    private View btnAdminPanel, btnHotline, btnEditProfile, btnChangePassword, layoutAccountSettings;
     private int userId;
 
     public ProfileFragment() {}
@@ -51,9 +52,11 @@ public class ProfileFragment extends Fragment {
         badgeShipping = view.findViewById(R.id.badgeShipping);
         badgeRate = view.findViewById(R.id.badgeRate);
         btnAdminPanel = view.findViewById(R.id.btnAdminPanel);
+        btnEditProfile = view.findViewById(R.id.btnEditProfile);
+        btnChangePassword = view.findViewById(R.id.btnChangePassword);
+        layoutAccountSettings = view.findViewById(R.id.layoutAccountSettings);
 
-        // Giả sử có 1 layout hỗ trợ trong XML, nếu không ta sẽ dùng ID có sẵn để gán hotline
-        btnHotline = view.findViewById(R.id.ic5); // Tận dụng item Giao hàng/Hỗ trợ để làm Hotline
+        btnHotline = view.findViewById(R.id.layoutHotline);
     }
 
     private void loadUserData() {
@@ -67,6 +70,7 @@ public class ProfileFragment extends Fragment {
             txtEmail.setText(fullName);
             txtEmail.setTextColor(Color.WHITE);
             btnLogout.setText("Đăng xuất");
+            layoutAccountSettings.setVisibility(View.VISIBLE);
             updateBadges();
 
             int role = pref.getInt("role", 0);
@@ -77,6 +81,7 @@ public class ProfileFragment extends Fragment {
         } else {
             txtEmail.setText("Đăng nhập để nhận ưu đãi");
             btnLogout.setText("Đăng nhập / Đăng ký →");
+            layoutAccountSettings.setVisibility(View.GONE);
             if (btnAdminPanel != null) btnAdminPanel.setVisibility(View.GONE);
         }
     }
@@ -109,12 +114,20 @@ public class ProfileFragment extends Fragment {
             }
         });
 
-        // Chức năng Hotline
-        View supportItem = (View) btnHotline.getParent();
-        supportItem.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_DIAL);
-            intent.setData(Uri.parse("tel:09089503636"));
-            startActivity(intent);
+        btnEditProfile.setOnClickListener(v -> startActivity(new Intent(getActivity(), EditProfileActivity.class)));
+        btnChangePassword.setOnClickListener(v -> startActivity(new Intent(getActivity(), ChangePasswordActivity.class)));
+
+        if (btnHotline != null) {
+            btnHotline.setOnClickListener(v -> {
+                Intent intent = new Intent(Intent.ACTION_DIAL);
+                intent.setData(Uri.parse("tel:09089503636"));
+                startActivity(intent);
+            });
+        }
+
+        view.findViewById(R.id.btnWallet).setOnClickListener(v -> {
+            if (userId != -1) startActivity(new Intent(getActivity(), WalletActivity.class));
+            else ToastUtil.showCustomToast(getContext(), "Vui lòng đăng nhập");
         });
     }
 
@@ -141,5 +154,11 @@ public class ProfileFragment extends Fragment {
             badge.setText(String.valueOf(count));
             badge.setVisibility(count > 0 ? View.VISIBLE : View.GONE);
         }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        loadUserData();
     }
 }

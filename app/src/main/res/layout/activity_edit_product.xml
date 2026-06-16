@@ -60,18 +60,69 @@
                 android:padding="10dp"
                 android:textSize="14sp" />
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="15dp">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="5dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Giá (VNĐ)"
+                        android:textColor="#666666" />
+                    <EditText
+                        android:id="@+id/edtPrice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:hint="Giá gốc"
+                        android:inputType="number"
+                        android:background="@android:drawable/editbox_background"
+                        android:padding="10dp"
+                        android:textSize="14sp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="5dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Giảm giá (%)"
+                        android:textColor="#666666" />
+                    <EditText
+                        android:id="@+id/edtDiscount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:hint="Ví dụ: 10"
+                        android:inputType="number"
+                        android:background="@android:drawable/editbox_background"
+                        android:padding="10dp"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
-                android:text="Giá (VNĐ)"
+                android:text="Số lượng tồn kho"
                 android:textColor="#666666" />
             <EditText
-                android:id="@+id/edtPrice"
+                android:id="@+id/edtStock"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:hint="Nhập giá"
+                android:hint="Số lượng"
                 android:inputType="number"
                 android:background="@android:drawable/editbox_background"
                 android:padding="10dp"
@@ -105,7 +156,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:hint="Nhập mô tả"
-                android:minLines="5"
+                android:minLines="3"
                 android:gravity="top"
                 android:background="@android:drawable/editbox_background"
                 android:padding="10dp"

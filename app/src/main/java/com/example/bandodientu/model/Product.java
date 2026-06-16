@@ -3,27 +3,29 @@ package com.example.bandodientu.model;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
-@Entity(tableName = "Products") // Thêm dòng này để biến Class thành Bảng
+@Entity(tableName = "Products")
 public class Product {
-    @PrimaryKey(autoGenerate = true) // Cần có khóa chính để quản lý sản phẩm
+    @PrimaryKey(autoGenerate = true)
     private int product_id;
 
-    private int category_id; // Thêm cái này để sau này ông làm chức năng Lọc theo danh mục
+    private int category_id;
     private String name;
     private int price;
-    private String image; // Lưu tên ảnh hoặc đường dẫn ảnh
-    private String description; // Thêm mô tả cho đồ điện tử nó chi tiết
+    private String image;
+    private String description;
+    private int stock; 
+    private int discount; // % giảm giá: 0 - 100
 
-    // Constructor (Giữ lại cái cũ của ông và thêm các trường mới)
-    public Product(int category_id, String name, int price, String image, String description) {
+    public Product(int category_id, String name, int price, String image, String description, int stock, int discount) {
         this.category_id = category_id;
         this.name = name;
         this.price = price;
         this.image = image;
         this.description = description;
+        this.stock = stock;
+        this.discount = discount;
     }
 
-    // Các hàm Getter/Setter (Quan trọng để Room có thể đọc/ghi dữ liệu)
     public int getProduct_id() { return product_id; }
     public void setProduct_id(int product_id) { this.product_id = product_id; }
 
@@ -41,4 +43,10 @@ public class Product {
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
+
+    public int getStock() { return stock; }
+    public void setStock(int stock) { this.stock = stock; }
+
+    public int getDiscount() { return discount; }
+    public void setDiscount(int discount) { this.discount = discount; }
 }

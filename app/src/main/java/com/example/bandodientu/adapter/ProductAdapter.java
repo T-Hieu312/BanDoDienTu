@@ -24,7 +24,6 @@ import com.example.bandodientu.util.ProductPriceUtil;
 import com.example.bandodientu.util.ToastUtil;
 
 import java.util.List;
-import java.util.Random;
 
 public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHolder> {
 
@@ -73,8 +72,8 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
 
         holder.name.setText(p.getName());
 
-        // Consistent Dynamic Pricing Logic using Shared Utility
-        ProductPriceUtil.PriceInfo priceInfo = ProductPriceUtil.getPriceInfo(p.getProduct_id(), p.getPrice());
+        // Updated to use fixed discount from database
+        ProductPriceUtil.PriceInfo priceInfo = ProductPriceUtil.getPriceInfo(p);
         
         TextView txtDiscount = holder.itemView.findViewById(R.id.txtDiscount);
         TextView txtOldPrice = holder.itemView.findViewById(R.id.txtOldPrice);
@@ -117,7 +116,6 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
                 .load(p.getImage())
                 .into(holder.img);
 
-        // click item
         holder.itemView.setOnClickListener(v -> {
             if (isAdminMode) {
                 Intent intent = new Intent(v.getContext(), EditProductActivity.class);

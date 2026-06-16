@@ -96,7 +96,8 @@ public class ProductDetailActivity extends AppCompatActivity {
         txtName.setText(currentProduct.getName());
         txtDesc.setText(currentProduct.getDescription());
         
-        ProductPriceUtil.PriceInfo priceInfo = ProductPriceUtil.getPriceInfo(currentProduct.getProduct_id(), currentProduct.getPrice());
+        // Fixed: Pass currentProduct object instead of individual fields
+        ProductPriceUtil.PriceInfo priceInfo = ProductPriceUtil.getPriceInfo(currentProduct);
 
         txtPrice.setText(priceInfo.formattedCurrentPrice);
         txtSubtotal.setText("Tạm tính: " + priceInfo.formattedCurrentPrice);

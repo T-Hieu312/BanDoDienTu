@@ -57,42 +57,69 @@ public class CheckoutActivity extends AppCompatActivity {
         SharedPreferences pref = getSharedPreferences("USER_INFO", Context.MODE_PRIVATE);
         int userId = pref.getInt("user_id", -1);
 
-        if (directProductId != -1) {
-            Product p = db.shopDao().getProductById(directProductId);
-            if (p != null) {
-                Order newOrder = new Order();
-                newOrder.user_id = userId;
-                newOrder.status = 1; // Pending
-                newOrder.total_amount = p.getPrice() + 20000;
-                newOrder.receiver_name = edtBuyerName.getText().toString().trim();
-                newOrder.receiver_phone = edtBuyerPhone.getText().toString().trim();
-                newOrder.receiver_address = edtAddress.getText().toString().trim();
-                newOrder.note = edtNote.getText().toString().trim();
-                db.shopDao().insertOrder(newOrder);
-                
-                List<Order> userOrders = db.shopDao().getAllUserOrders(userId);
-                if (!userOrders.isEmpty()) {
-                    Order latestOrder = userOrders.get(0);
-                    OrderDetail detail = new OrderDetail();
-                    detail.order_id = latestOrder.order_id;
-                    detail.product_id = directProductId;
-                    detail.quantity = 1;
-                    detail.price = p.getPrice();
-                    db.shopDao().insertOrderDetail(detail);
+        new Thread(() -> {
+            // 1. Kiểm tra tồn kho trước khi cho đặt hàng
+            for (OrderDetail detail : list) {
+                Product p = db.shopDao().getProductById(detail.product_id);
+                if (p != null && p.getStock() < detail.quantity) {
+                    runOnUiThread(() -> ToastUtil.showCustomToast(this, "Sản phẩm " + p.getName() + " không đủ hàng!"));
+                    return;
                 }
             }
-        } else if (currentOrder != null && !list.isEmpty()) {
-            currentOrder.status = 1; // Pending
-            currentOrder.total_amount = currentCalculatedTotal;
-            currentOrder.receiver_name = edtBuyerName.getText().toString().trim();
-            currentOrder.receiver_phone = edtBuyerPhone.getText().toString().trim();
-            currentOrder.receiver_address = edtAddress.getText().toString().trim();
-            currentOrder.note = edtNote.getText().toString().trim();
-            db.shopDao().updateOrder(currentOrder);
-        }
 
-        ToastUtil.showCustomToast(this, "Đặt hàng thành công!");
-        finish();
+            // 2. Xử lý đặt hàng và trừ kho
+            if (directProductId != -1) {
+                Product p = db.shopDao().getProductById(directProductId);
+                if (p != null) {
+                    Order newOrder = new Order();
+                    newOrder.user_id = userId;
+                    newOrder.status = 1; // Pending
+                    newOrder.total_amount = p.getPrice() + 20000;
+                    newOrder.receiver_name = edtBuyerName.getText().toString().trim();
+                    newOrder.receiver_phone = edtBuyerPhone.getText().toString().trim();
+                    newOrder.receiver_address = edtAddress.getText().toString().trim();
+                    newOrder.note = edtNote.getText().toString().trim();
+                    db.shopDao().insertOrder(newOrder);
+                    
+                    List<Order> userOrders = db.shopDao().getAllUserOrders(userId);
+                    if (!userOrders.isEmpty()) {
+                        Order latestOrder = userOrders.get(0);
+                        OrderDetail detail = new OrderDetail();
+                        detail.order_id = latestOrder.order_id;
+                        detail.product_id = directProductId;
+                        detail.quantity = 1;
+                        detail.price = p.getPrice();
+                        db.shopDao().insertOrderDetail(detail);
+                        
+                        // Trừ kho
+                        p.setStock(p.getStock() - 1);
+                        db.shopDao().updateProduct(p);
+                    }
+                }
+            } else if (currentOrder != null && !list.isEmpty()) {
+                currentOrder.status = 1; // Chờ xác nhận
+                currentOrder.total_amount = currentCalculatedTotal;
+                currentOrder.receiver_name = edtBuyerName.getText().toString().trim();
+                currentOrder.receiver_phone = edtBuyerPhone.getText().toString().trim();
+                currentOrder.receiver_address = edtAddress.getText().toString().trim();
+                currentOrder.note = edtNote.getText().toString().trim();
+                db.shopDao().updateOrder(currentOrder);
+                
+                // Trừ kho cho từng sản phẩm
+                for (OrderDetail detail : list) {
+                    Product p = db.shopDao().getProductById(detail.product_id);
+                    if (p != null) {
+                        p.setStock(p.getStock() - detail.quantity);
+                        db.shopDao().updateProduct(p);
+                    }
+                }
+            }
+
+            runOnUiThread(() -> {
+                ToastUtil.showCustomToast(this, "Đặt hàng thành công!");
+                finish();
+            });
+        }).start();
     }
 
     private void initViews() {
@@ -158,22 +185,9 @@ public class CheckoutActivity extends AppCompatActivity {
 
     private boolean validateForm() {
         boolean isValid = true;
-        edtBuyerName.setBackgroundResource(android.R.drawable.editbox_background);
-        edtBuyerPhone.setBackgroundResource(android.R.drawable.editbox_background);
-        edtAddress.setBackgroundResource(android.R.drawable.editbox_background);
-
-        if (edtBuyerName.getText().toString().trim().isEmpty()) {
-            edtBuyerName.setBackgroundResource(R.drawable.bg_edittext_error);
-            isValid = false;
-        }
-        if (edtBuyerPhone.getText().toString().trim().isEmpty()) {
-            edtBuyerPhone.setBackgroundResource(R.drawable.bg_edittext_error);
-            isValid = false;
-        }
-        if (edtAddress.getText().toString().trim().isEmpty()) {
-            edtAddress.setBackgroundResource(R.drawable.bg_edittext_error);
-            isValid = false;
-        }
+        if (edtBuyerName.getText().toString().trim().isEmpty()) isValid = false;
+        if (edtBuyerPhone.getText().toString().trim().isEmpty()) isValid = false;
+        if (edtAddress.getText().toString().trim().isEmpty()) isValid = false;
         return isValid;
     }
 }

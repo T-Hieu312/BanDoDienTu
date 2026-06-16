@@ -20,7 +20,7 @@ import java.util.List;
 
 public class EditProductActivity extends AppCompatActivity {
 
-    private EditText edtName, edtPrice, edtImage, edtDesc;
+    private EditText edtName, edtPrice, edtImage, edtDesc, edtStock, edtDiscount;
     private Spinner spnCategory;
     private Button btnSave, btnDelete;
     private int productId = -1;
@@ -53,6 +53,8 @@ public class EditProductActivity extends AppCompatActivity {
     private void initViews() {
         edtName = findViewById(R.id.edtName);
         edtPrice = findViewById(R.id.edtPrice);
+        edtStock = findViewById(R.id.edtStock);
+        edtDiscount = findViewById(R.id.edtDiscount);
         edtImage = findViewById(R.id.edtImage);
         edtDesc = findViewById(R.id.edtDesc);
         spnCategory = findViewById(R.id.spnCategory);
@@ -78,6 +80,8 @@ public class EditProductActivity extends AppCompatActivity {
         if (currentProduct != null) {
             edtName.setText(currentProduct.getName());
             edtPrice.setText(String.valueOf(currentProduct.getPrice()));
+            edtStock.setText(String.valueOf(currentProduct.getStock()));
+            edtDiscount.setText(String.valueOf(currentProduct.getDiscount()));
             edtImage.setText(currentProduct.getImage());
             edtDesc.setText(currentProduct.getDescription());
             
@@ -94,25 +98,31 @@ public class EditProductActivity extends AppCompatActivity {
     private void saveProduct() {
         String name = edtName.getText().toString().trim();
         String priceStr = edtPrice.getText().toString().trim();
+        String stockStr = edtStock.getText().toString().trim();
+        String discountStr = edtDiscount.getText().toString().trim();
         String img = edtImage.getText().toString().trim();
         String desc = edtDesc.getText().toString().trim();
 
-        if (name.isEmpty() || priceStr.isEmpty()) {
+        if (name.isEmpty() || priceStr.isEmpty() || stockStr.isEmpty()) {
             ToastUtil.showCustomToast(this, "Vui lòng nhập đầy đủ thông tin");
             return;
         }
 
         int price = Integer.parseInt(priceStr);
+        int stock = Integer.parseInt(stockStr);
+        int discount = discountStr.isEmpty() ? 0 : Integer.parseInt(discountStr);
         int categoryId = categoryList.get(spnCategory.getSelectedItemPosition()).category_id;
 
         AppDatabase db = AppDatabase.getInstance(this);
         if (productId == -1) {
-            Product p = new Product(categoryId, name, price, img, desc);
+            Product p = new Product(categoryId, name, price, img, desc, stock, discount);
             db.shopDao().insertProduct(p);
             ToastUtil.showCustomToast(this, "Thêm sản phẩm thành công");
         } else {
             currentProduct.setName(name);
             currentProduct.setPrice(price);
+            currentProduct.setStock(stock);
+            currentProduct.setDiscount(discount);
             currentProduct.setImage(img);
             currentProduct.setDescription(desc);
             currentProduct.setCategory_id(categoryId);
