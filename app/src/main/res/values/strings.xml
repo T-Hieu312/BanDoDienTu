@@ -24,6 +24,7 @@
     <!-- Home -->
     <string name="search_hint">Search products…</string>
     <string name="flash_sale">🔥 Flash Sale</string>
+    <string name="flash_ends_in">Ends in</string>
     <string name="top_selling">🏆 Top Selling</string>
     <string name="see_all">See all ></string>
     <string name="notifications">Notifications</string>
@@ -36,12 +37,14 @@
     <string name="nav_profile">Account</string>
     <string name="nav_admin_dashboard">Dashboard</string>
     <string name="nav_admin_products">Products</string>
+    <string name="nav_admin_settings">Settings</string>
 
     <!-- Categories -->
     <string name="cat_electronics">Electronics</string>
     <string name="cat_refrigeration">Refrigeration</string>
     <string name="cat_appliances">Appliances</string>
     <string name="cat_furniture">Furniture</string>
+    <string name="cat_phones">Mobile Phones</string>
     <string name="cat_others">Others</string>
     <string name="view_all_cat">View all %s products ></string>
     <string name="recommended">You might like</string>
@@ -75,6 +78,8 @@
     <string name="status_rate">Rate</string>
     <string name="your_wallet_label">Your Wallet</string>
     <string name="shopping_support">SHOPPING SUPPORT</string>
+    <string name="hotline_label">Support Hotline</string>
+    <string name="hotline_number">0908070605</string>
     <string name="guide_online">Online guide</string>
     <string name="payment_method">Payment method</string>
     <string name="bank_info">Bank info</string>
@@ -85,6 +90,7 @@
     <string name="change_language">Change Language</string>
     <string name="lang_confirm_title">Change Language</string>
     <string name="lang_confirm_msg">Are you sure you want to switch to English and restart the app?</string>
+    <string name="lang_confirm_msg_to_vi">Are you sure you want to switch to Vietnamese and restart the app?</string>
     <string name="confirm_yes">Confirm</string>
     <string name="confirm_no">Cancel</string>
     <string name="please_sign_in_to_view_wallet">Please sign in to view wallet</string>
@@ -98,6 +104,9 @@
     <string name="variants">Variants:</string>
     <string name="subtotal_label">Subtotal:</string>
     <string name="in_stock">● In Stock</string>
+    <string name="out_of_stock">Out of Stock</string>
+    <string name="admin_stock_label">Stock</string>
+    <string name="admin_stock_hint">Enter stock quantity</string>
     <string name="added_to_cart">Added to cart successfully!</string>
     <string name="added_to_wishlist">Added to wishlist</string>
     <string name="removed_from_wishlist">Removed from wishlist</string>
@@ -117,9 +126,12 @@
     <string name="cod_label">Cash on Delivery (COD)</string>
     <string name="order_summary">Order Summary</string>
     <string name="shipping_fee_label">Shipping fee</string>
+    <string name="shipping_fee_value">20,000₫</string>
     <string name="order_confirm_btn">Order • %s</string>
     <string name="order_success">Order placed successfully!</string>
+    <string name="order_failed">Order failed, please try again</string>
     <string name="input_required">Please fill in all information</string>
+    <string name="phone_invalid">Phone number must be exactly 10 digits</string>
     <string name="order_count_format">Product (%d)</string>
 
     <!-- Order Tracking & Detail -->
@@ -137,6 +149,8 @@
     <string name="items_total">Total Items</string>
     <string name="final_payment">Final Payment</string>
     <string name="cancel_order_btn">Cancel Order</string>
+    <string name="note_label">Note:</string>
+    <string name="product_count_format">%d products</string>
     <string name="cancel_success">Order canceled successfully</string>
     <string name="qty_format">Quantity: %d</string>
 
@@ -179,6 +193,15 @@
     <string name="wallet_promo_sub">Apply when paying with Your Wallet</string>
     <string name="topup_maintenance">Top-up feature is under maintenance</string>
     <string name="no_wallet_history">No transaction history yet</string>
+    <string name="wallet_topup_hint">Enter amount (VND)</string>
+    <string name="wallet_topup_dialog_title">Top Up Wallet</string>
+    <string name="wallet_topup_dialog_msg">Enter the amount you want to top up:</string>
+    <string name="wallet_enter_amount">Please enter an amount</string>
+    <string name="wallet_amount_positive">Amount must be greater than 0</string>
+    <string name="wallet_invalid_amount">Invalid amount</string>
+    <string name="wallet_topup_success">Top up successful: +%,d₫</string>
+    <string name="wallet_history_error">Error loading history.</string>
+    <string name="wallet_history_title">Top Up History</string>
 
     <!-- Search -->
     <string name="search_results">Search Results</string>
@@ -190,5 +213,41 @@
     <string name="no_fav_sub">Tap the heart on a product to save it to your wishlist.</string>
     <string name="cat_count_format">%d categories</string>
     <string name="view_all_in_cat_format">View all %s products ></string>
+
+    <!-- Admin Extended -->
+    <string name="admin_order_management">Order Management</string>
+    <string name="admin_product_management">Product Management</string>
+    <string name="admin_revenue_page">Revenue Analytics</string>
+    <string name="admin_order_stats">Order Statistics</string>
+    <string name="admin_stat_all">All</string>
+    <string name="admin_stat_pending">Pending</string>
+    <string name="admin_stat_shipping">In Transit</string>
+    <string name="admin_stat_delivered">Delivered</string>
+    <string name="admin_stat_canceled">Canceled</string>
+    <string name="admin_stat_total">Total Orders</string>
+    <string name="admin_revenue_note">Based on delivered orders only</string>
+    <string name="cat_label">Category</string>
+    <string name="admin_orders_label">%d orders</string>
+    <string name="admin_pending_orders">Pending orders</string>
+    <string name="admin_no_orders">No orders found</string>
+    <string name="admin_revenue_breakdown">Revenue Breakdown</string>
+    <string name="admin_stat_pickup">Awaiting Pickup</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Order Updates</string>
+    <string name="notif_channel_desc">Notifications for your order status updates</string>
+    <string name="notif_delivered_title">Order Delivered!</string>
+    <string name="notif_delivered_msg">Your order #%d has been delivered. Thank you for shopping with us!</string>
+    <string name="notification_empty">No notifications yet</string>
+    <string name="notification_empty_sub">You\'re all caught up!</string>
+    <string name="notification_mark_all_read">Mark all as read</string>
+    <string name="notif_order_title">Order Confirmed</string>
+    <string name="notif_order_msg">Your order #%d has been placed successfully.</string>
+    <string name="notif_promo_title_1">🔥 Flash Sale Now Live!</string>
+    <string name="notif_promo_msg_1">Up to 30% off on selected electronics. Limited time only!</string>
+    <string name="notif_promo_title_2">New Arrivals</string>
+    <string name="notif_promo_msg_2">Check out our latest products in the Electronics category.</string>
+    <string name="notif_system_title">Welcome to BanDoDienTu!</string>
+    <string name="notif_system_msg">Thank you for joining us. Enjoy shopping with exclusive deals.</string>
 
 </resources>

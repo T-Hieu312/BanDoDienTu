@@ -10,8 +10,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="#003399"
-        android:paddingTop="65dp"
-        android:paddingBottom="20dp"
+        android:paddingTop="60dp"
+        android:paddingBottom="15dp"
         android:paddingHorizontal="15dp">
 
         <ImageButton
@@ -26,128 +26,110 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="8dp"
-            android:text="Quản trị ứng dụng"
+            android:layout_centerInParent="true"
+            android:text="@string/admin_order_management"
             android:textColor="#FFFFFF"
-            android:textSize="23sp"
+            android:textSize="20sp"
             android:textStyle="bold" />
     </RelativeLayout>
 
-    <ScrollView
+    <!-- Filter Buttons -->
+    <HorizontalScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:background="#FFFFFF"
+        android:elevation="2dp">
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="15dp">
+            android:orientation="horizontal"
+            android:padding="10dp">
 
-            <!-- Revenue Card -->
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardCornerRadius="12dp">
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="20dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Doanh thu (Đã giao)"
-                        android:textColor="#666666" />
-                    <TextView
-                        android:id="@+id/txtTotalRevenue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:text="0₫"
-                        android:textColor="#CC0000"
-                        android:textSize="28sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- Admin Functions -->
-            <TextView
+            <Button
+                android:id="@+id/btnFilterAll"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="25dp"
-                android:text="Chức năng quản lý"
-                android:textColor="#333333"
-                android:textStyle="bold"
-                android:textSize="16sp" />
+                android:layout_height="36dp"
+                android:text="@string/admin_stat_all"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textAllCaps="false"
+                android:layout_marginEnd="8dp"
+                app:cornerRadius="18dp" />
 
-            <GridLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
-                android:columnCount="2"
-                android:alignmentMode="alignMargins"
-                android:columnOrderPreserved="false">
-
-                <!-- Order Management -->
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/btnAdminOrders"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="10dp">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:padding="20dp"
-                        android:gravity="center"
-                        android:orientation="vertical">
-                        <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@android:drawable/ic_menu_agenda" app:tint="#003399"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Đơn hàng" android:layout_marginTop="10dp" android:textColor="#333333" android:textStyle="bold"/>
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-
-                <!-- Product Management -->
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/btnAdminProducts"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="10dp">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:padding="20dp"
-                        android:gravity="center"
-                        android:orientation="vertical">
-                        <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@android:drawable/ic_menu_add" app:tint="#003399"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sản phẩm" android:layout_marginTop="10dp" android:textColor="#333333" android:textStyle="bold"/>
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-
-            </GridLayout>
-
-            <!-- Active List Section (Below the grid) -->
-            <TextView
-                android:id="@+id/txtListHeader"
+            <Button
+                android:id="@+id/btnFilterPending"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="Đơn hàng chờ xử lý"
-                android:textColor="#333333"
-                android:textStyle="bold"
-                android:textSize="16sp" />
+                android:layout_height="36dp"
+                android:text="@string/admin_stat_pending"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textAllCaps="false"
+                android:layout_marginEnd="8dp"
+                app:cornerRadius="18dp" />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvAdminOrders"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginTop="10dp"
-                android:nestedScrollingEnabled="false" />
+            <Button
+                android:id="@+id/btnFilterShipping"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="@string/admin_stat_shipping"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textAllCaps="false"
+                android:layout_marginEnd="8dp"
+                app:cornerRadius="18dp" />
 
+            <Button
+                android:id="@+id/btnFilterDelivered"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="@string/admin_stat_delivered"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textAllCaps="false"
+                android:layout_marginEnd="8dp"
+                app:cornerRadius="18dp" />
+
+            <Button
+                android:id="@+id/btnFilterCanceled"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="@string/admin_stat_canceled"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textAllCaps="false"
+                app:cornerRadius="18dp" />
         </LinearLayout>
-    </ScrollView>
+    </HorizontalScrollView>
+
+    <TextView
+        android:id="@+id/txtOrderCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="4dp"
+        android:textColor="#666666"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/txtAdminEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
+        android:gravity="center"
+        android:text="@string/admin_no_orders"
+        android:textColor="#999999"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvAdminOrders"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="8dp"
+        android:clipToPadding="false"
+        android:nestedScrollingEnabled="true" />
 
 </LinearLayout>

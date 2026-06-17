@@ -46,29 +46,31 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.ViewHolder> 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Order o = list.get(position);
-        holder.id.setText("Đơn hàng #" + o.order_id);
-        holder.total.setText("Tổng tiền: " + String.format("%,.0f₫", o.total_amount));
-        
-        // Mock date
-        holder.date.setText("Ngày đặt: 09/06/2026");
+        android.content.Context ctx = holder.itemView.getContext();
+
+        holder.id.setText(ctx.getString(R.string.order_id_prefix, o.order_id));
+        holder.total.setText(ctx.getString(R.string.total_amount_label) + " " + String.format("%,.0f₫", o.total_amount));
+
+        String dateStr = (o.created_at != null && !o.created_at.isEmpty()) ? o.created_at : "N/A";
+        holder.date.setText(ctx.getString(R.string.order_date_prefix, dateStr));
 
         if (o.status == 1) {
-            holder.status.setText("Chờ xác nhận");
+            holder.status.setText(ctx.getString(R.string.status_name_pending));
             holder.status.setTextColor(android.graphics.Color.parseColor("#FFA500"));
         } else if (o.status == 2) {
-            holder.status.setText("Chờ lấy hàng");
+            holder.status.setText(ctx.getString(R.string.status_name_pickup));
             holder.status.setTextColor(android.graphics.Color.parseColor("#4285F4"));
         } else if (o.status == 3) {
-            holder.status.setText("Đang giao");
+            holder.status.setText(ctx.getString(R.string.status_name_shipping));
             holder.status.setTextColor(android.graphics.Color.parseColor("#0066FF"));
         } else if (o.status == 4) {
-            holder.status.setText("Đã giao");
+            holder.status.setText(ctx.getString(R.string.status_name_delivered));
             holder.status.setTextColor(android.graphics.Color.parseColor("#009933"));
         } else if (o.status == -1) {
-            holder.status.setText("Đã hủy");
+            holder.status.setText(ctx.getString(R.string.status_name_canceled));
             holder.status.setTextColor(android.graphics.Color.parseColor("#FF0000"));
         } else {
-            holder.status.setText("Đã giao");
+            holder.status.setText(ctx.getString(R.string.status_name_delivered));
             holder.status.setTextColor(android.graphics.Color.parseColor("#009933"));
         }
 

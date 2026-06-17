@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
             android:layout_marginTop="10dp"
-            android:text="Ví của bạn"
+            android:text="@string/wallet_header"
             android:textColor="#FFFFFF"
             android:textSize="23sp"
             android:textStyle="bold" />
@@ -50,7 +50,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Số dư khả dụng"
+                android:text="@string/available_balance"
                 android:textColor="#CCCCCC"
                 android:textSize="14sp" />
 
@@ -93,7 +93,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
-                        android:text="Nạp tiền"
+                        android:text="@string/top_up"
                         android:textColor="#FFFFFF"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -116,7 +116,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
-                        android:text="Lịch sử"
+                        android:text="@string/history"
                         android:textColor="#FFFFFF"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -130,7 +130,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="15dp"
         android:layout_marginTop="10dp"
-        android:text="Ưu đãi từ ví"
+        android:text="@string/wallet_offers"
         android:textColor="#333333"
         android:textStyle="bold"
         android:textSize="16sp" />
@@ -148,14 +148,14 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Giảm ngay 50k cho đơn hàng từ 1 triệu"
+                android:text="@string/wallet_promo_1"
                 android:textColor="#003399"
                 android:textStyle="bold" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
-                android:text="Áp dụng khi thanh toán bằng Ví của bạn"
+                android:text="@string/wallet_promo_sub"
                 android:textColor="#999999"
                 android:textSize="12sp" />
         </LinearLayout>

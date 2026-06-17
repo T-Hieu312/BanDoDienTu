@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
             android:layout_marginTop="10dp"
-            android:text="Theo dõi đơn hàng"
+            android:text="@string/tracking_header"
             android:textColor="#FFFFFF"
             android:textSize="23sp"
             android:textStyle="bold" />
@@ -45,7 +45,7 @@
         android:id="@+id/txtNoOrder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Chưa có đơn hàng nào"
+        android:text="@string/no_orders"
         android:gravity="center"
         android:layout_marginTop="100dp"
         android:textColor="#999999"

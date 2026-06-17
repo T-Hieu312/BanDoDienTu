@@ -61,12 +61,16 @@
                 android:importantForAutofill="no" />
 
             <ImageView
+                android:id="@+id/imgTogglePassword"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:src="@android:drawable/ic_menu_view"
-                android:contentDescription="@string/app_name" />
+                android:contentDescription="Toggle password visibility"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?android:attr/selectableItemBackgroundBorderless" />
         </RelativeLayout>
 
         <Button

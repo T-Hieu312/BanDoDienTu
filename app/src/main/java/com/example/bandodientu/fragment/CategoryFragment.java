@@ -20,6 +20,7 @@ import com.example.bandodientu.adapter.ProductAdapter;
 import com.example.bandodientu.database.AppDatabase;
 import com.example.bandodientu.model.Category;
 import com.example.bandodientu.model.Product;
+import com.example.bandodientu.util.LocaleHelper;
 
 import java.util.List;
 
@@ -41,7 +42,7 @@ public class CategoryFragment extends Fragment {
         loadCategories();
         loadRecommended();
 
-        view.findViewById(R.id.edtSearchCategory).setOnClickListener(v -> 
+        view.findViewById(R.id.edtSearchCategory).setOnClickListener(v ->
             startActivity(new Intent(getActivity(), SearchActivity.class)));
 
         return view;
@@ -54,18 +55,23 @@ public class CategoryFragment extends Fragment {
         txtHeaderName = view.findViewById(R.id.txtHeaderName);
         txtHeaderCount = view.findViewById(R.id.txtHeaderCount);
         txtViewAll = view.findViewById(R.id.txtViewAllInCategory);
+
+        rvSubcategories.setHasFixedSize(false);
+        rvSubcategories.setNestedScrollingEnabled(false);
+        rvRecommended.setHasFixedSize(false);
+        rvRecommended.setNestedScrollingEnabled(false);
     }
 
     private void loadCategories() {
         new Thread(() -> {
             AppDatabase db = AppDatabase.getInstance(getContext());
             List<Category> categories = db.shopDao().getAllCategories();
-            
+
             if (getActivity() != null) {
                 getActivity().runOnUiThread(() -> {
                     CategoryAdapter adapter = new CategoryAdapter(categories, category -> {
                         selectedCategory = category;
-                        updateSubcategoryUI();
+                        loadCategoryProducts();
                     });
                     adapter.setVerticalMode(true);
                     rvMainCategories.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -73,20 +79,22 @@ public class CategoryFragment extends Fragment {
 
                     if (!categories.isEmpty()) {
                         selectedCategory = categories.get(0);
-                        updateSubcategoryUI();
+                        loadCategoryProducts();
                     }
                 });
             }
         }).start();
     }
 
-    private void updateSubcategoryUI() {
+    private void loadCategoryProducts() {
         if (selectedCategory == null) return;
 
-        txtHeaderName.setText(selectedCategory.name);
-        txtHeaderCount.setText(getString(R.string.cat_count_format, 5));
-        txtViewAll.setText(getString(R.string.view_all_in_cat_format, selectedCategory.name));
-        
+        String lang = LocaleHelper.getLanguage(requireContext());
+        String displayName = translateCategory(selectedCategory.name, lang);
+
+        txtHeaderName.setText(displayName);
+        txtViewAll.setText(getString(R.string.view_all_in_cat_format, displayName));
+
         txtViewAll.setOnClickListener(v -> {
             Intent intent = new Intent(getActivity(), CategoryProductsActivity.class);
             intent.putExtra("category_id", selectedCategory.category_id);
@@ -96,16 +104,29 @@ public class CategoryFragment extends Fragment {
 
         new Thread(() -> {
             AppDatabase db = AppDatabase.getInstance(getContext());
-            List<Category> subCats = db.shopDao().getAllCategories(); 
+            List<Product> products = db.shopDao().getProductsByCategory(selectedCategory.category_id);
+
             if (getActivity() != null) {
                 getActivity().runOnUiThread(() -> {
-                    CategoryAdapter subAdapter = new CategoryAdapter(subCats, null);
-                    subAdapter.setGridMode(true);
-                    rvSubcategories.setLayoutManager(new GridLayoutManager(getContext(), 3));
+                    txtHeaderCount.setText(getString(R.string.product_count_format, products.size()));
+                    ProductAdapter subAdapter = new ProductAdapter(products);
+                    rvSubcategories.setLayoutManager(new GridLayoutManager(getContext(), 2));
                     rvSubcategories.setAdapter(subAdapter);
                 });
             }
         }).start();
+    }
+
+    private String translateCategory(String viName, String lang) {
+        if (!"en".equals(lang)) return viName;
+        switch (viName) {
+            case "Điện lạnh": return getString(R.string.cat_refrigeration);
+            case "Điện tử": return getString(R.string.cat_electronics);
+            case "Điện gia dụng": return getString(R.string.cat_appliances);
+            case "Điện thoại": return getString(R.string.cat_phones);
+            case "Sản phẩm khác": return getString(R.string.cat_others);
+            default: return viName;
+        }
     }
 
     private void loadRecommended() {

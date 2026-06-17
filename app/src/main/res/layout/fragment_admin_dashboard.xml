@@ -19,6 +19,8 @@
             android:id="@+id/imgAdminAvatar"
             android:layout_width="60dp"
             android:layout_height="60dp"
+            android:layout_centerVertical="true"
+            android:layout_marginTop="40dp"
             android:src="@drawable/humanbuysth"
            />
 
@@ -34,7 +36,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Quản trị viên"
+                android:text="@string/admin_panel"
                 android:textColor="#FFFFFF"
                 android:textSize="23sp"
                 android:textStyle="bold"/>
@@ -54,7 +56,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
-            android:text="Đăng xuất"
+            android:text="@string/logout"
             android:backgroundTint="#FFA500"
             android:textColor="#FFFFFF"
             android:textAllCaps="false"
@@ -87,7 +89,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Tổng doanh thu thực tế"
+                        android:text="@string/admin_revenue_label"
                         android:textColor="#666666"
                         android:textSize="14sp"/>
                     <TextView
@@ -95,7 +97,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:text="0₫"
+                        android:text="0&#8363;"
                         android:textColor="#CC0000"
                         android:textSize="28sp"
                         android:textStyle="bold"/>
@@ -103,7 +105,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
-                        android:text="(Chỉ tính đơn hàng đã giao thành công)"
+                        android:text="@string/admin_revenue_note"
                         android:textColor="#999999"
                         android:textSize="11sp"
                         android:fontStyle="italic"/>
@@ -115,7 +117,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="30dp"
                 android:layout_marginBottom="15dp"
-                android:text="Hệ thống quản lý"
+                android:text="@string/admin_mgmt_title"
                 android:textColor="#333333"
                 android:textStyle="bold"
                 android:textSize="18sp"/>
@@ -145,7 +147,13 @@
                         android:gravity="center"
                         android:orientation="vertical">
                         <ImageView android:layout_width="45dp" android:layout_height="45dp" android:src="@android:drawable/ic_menu_agenda" app:tint="#003399"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Đơn hàng" android:layout_marginTop="12dp" android:textColor="#333333" android:textStyle="bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/admin_orders" android:layout_marginTop="12dp" android:textColor="#333333" android:textStyle="bold"/>
+                        <TextView android:id="@+id/txtAdminPendingCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textColor="#FF6600"
+                            android:textSize="11sp"/>
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
@@ -167,7 +175,7 @@
                         android:gravity="center"
                         android:orientation="vertical">
                         <ImageView android:layout_width="45dp" android:layout_height="45dp" android:src="@android:drawable/ic_menu_add" app:tint="#003399"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sản phẩm" android:layout_marginTop="12dp" android:textColor="#333333" android:textStyle="bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/admin_products" android:layout_marginTop="12dp" android:textColor="#333333" android:textStyle="bold"/>
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
@@ -189,26 +197,35 @@
                         android:gravity="center"
                         android:orientation="vertical">
                         <ImageView android:layout_width="45dp" android:layout_height="45dp" android:src="@android:drawable/ic_menu_today" app:tint="#003399"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Doanh thu" android:layout_marginTop="12dp" android:textColor="#333333" android:textStyle="bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/admin_revenue" android:layout_marginTop="12dp" android:textColor="#333333" android:textStyle="bold"/>
+                        <TextView android:id="@+id/txtAdminTotalCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textColor="#009933"
+                            android:textSize="11sp"/>
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- Settings/Other -->
+                <!-- Settings -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/cardSettings"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
                     android:layout_margin="8dp"
-                    app:cardCornerRadius="12dp">
+                    app:cardCornerRadius="12dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground">
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:padding="25dp"
                         android:gravity="center"
-                        android:orientation="vertical"
-                        android:alpha="0.5">
-                        <ImageView android:layout_width="45dp" android:layout_height="45dp" android:src="@android:drawable/ic_menu_manage" app:tint="#999999"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cài đặt" android:layout_marginTop="12dp" android:textColor="#999999" android:textStyle="bold"/>
+                        android:orientation="vertical">
+                        <ImageView android:layout_width="45dp" android:layout_height="45dp" android:src="@android:drawable/ic_menu_manage" app:tint="#003399"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/admin_settings" android:layout_marginTop="12dp" android:textColor="#333333" android:textStyle="bold"/>
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 

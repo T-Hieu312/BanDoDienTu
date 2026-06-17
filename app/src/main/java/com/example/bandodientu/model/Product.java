@@ -16,6 +16,7 @@ public class Product {
     
     private int price;
     private String image;
+    private int stock;
 
     public Product(int category_id, String name, int price, String image, String description) {
         this.category_id = category_id;
@@ -23,6 +24,7 @@ public class Product {
         this.price = price;
         this.image = image;
         this.description = description;
+        this.stock = 100;
     }
 
     // Getters and Setters
@@ -49,4 +51,7 @@ public class Product {
 
     public String getImage() { return image; }
     public void setImage(String image) { this.image = image; }
+
+    public int getStock() { return stock; }
+    public void setStock(int stock) { this.stock = stock; }
 }

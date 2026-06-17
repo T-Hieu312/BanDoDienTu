@@ -3,16 +3,28 @@
     android:id="@+id/custom_toast_container"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:background="@android:drawable/toast_frame"
-    android:backgroundTint="#D3D3D3"
+    android:background="@drawable/bg_toast"
     android:orientation="horizontal"
-    android:padding="16dp">
+    android:paddingStart="18dp"
+    android:paddingEnd="22dp"
+    android:paddingTop="13dp"
+    android:paddingBottom="13dp"
+    android:gravity="center_vertical"
+    android:minWidth="160dp">
+
+    <View
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:background="@drawable/bg_toast_dot"
+        android:layout_marginEnd="12dp" />
 
     <TextView
         android:id="@+id/toast_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="#4876FF"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:lineSpacingExtra="2dp"
+        android:maxWidth="280dp" />
+
 </LinearLayout>

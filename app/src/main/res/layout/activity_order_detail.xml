@@ -95,6 +95,41 @@
                         android:textColor="#333333"
                         android:textSize="13sp"
                         android:lineSpacingExtra="4dp" />
+
+                    <View
+                        android:id="@+id/dividerNote"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="10dp"
+                        android:background="#EEEEEE"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/layoutNote"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="top"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/note_label"
+                            android:textColor="#666666"
+                            android:textSize="13sp"
+                            android:layout_marginEnd="6dp" />
+
+                        <TextView
+                            android:id="@+id/txtOrderNote"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="#444444"
+                            android:textSize="13sp"
+                            android:fontFamily="sans-serif-medium" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
@@ -156,7 +191,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
-                            android:text="20.000₫"
+                            android:text="@string/shipping_fee_value"
                             android:textColor="#333333" />
                     </RelativeLayout>
 

@@ -80,6 +80,18 @@
             android:importantForAutofill="no" />
 
         <EditText
+            android:id="@+id/edtConfirmPassword"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="12dp"
+            android:hint="Xác nhận mật khẩu"
+            android:background="@drawable/bg_edittext_auth"
+            android:paddingHorizontal="20dp"
+            android:textSize="14sp"
+            android:inputType="textPassword"
+            android:importantForAutofill="no" />
+
+        <EditText
             android:id="@+id/edtAddress"
             android:layout_width="match_parent"
             android:layout_height="55dp"

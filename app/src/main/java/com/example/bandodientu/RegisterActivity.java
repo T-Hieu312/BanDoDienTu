@@ -1,12 +1,10 @@
 package com.example.bandodientu;
 
 import android.os.Bundle;
+import android.util.Patterns;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
-import android.widget.Toast;
-
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.bandodientu.database.AppDatabase;
 import com.example.bandodientu.model.User;
@@ -14,7 +12,7 @@ import com.example.bandodientu.util.ToastUtil;
 
 public class RegisterActivity extends BaseActivity {
 
-    private EditText edtFullName, edtEmail, edtPassword, edtPhone, edtAddress;
+    private EditText edtFullName, edtEmail, edtPassword, edtConfirmPassword, edtPhone, edtAddress;
     private Button btnRegister;
     private TextView txtLogin;
 
@@ -25,8 +23,9 @@ public class RegisterActivity extends BaseActivity {
 
         edtFullName = findViewById(R.id.edtFullName);
         edtEmail = findViewById(R.id.edtEmail);
-        edtPassword = findViewById(R.id.edtPassword);
         edtPhone = findViewById(R.id.edtPhone);
+        edtPassword = findViewById(R.id.edtPassword);
+        edtConfirmPassword = findViewById(R.id.edtConfirmPassword);
         edtAddress = findViewById(R.id.edtAddress);
         btnRegister = findViewById(R.id.btnRegister);
         txtLogin = findViewById(R.id.txtLogin);
@@ -34,8 +33,9 @@ public class RegisterActivity extends BaseActivity {
         btnRegister.setOnClickListener(v -> {
             String fullName = edtFullName.getText().toString().trim();
             String email = edtEmail.getText().toString().trim();
-            String password = edtPassword.getText().toString().trim();
             String phone = edtPhone.getText().toString().trim();
+            String password = edtPassword.getText().toString().trim();
+            String confirmPassword = edtConfirmPassword.getText().toString().trim();
             String address = edtAddress.getText().toString().trim();
 
             if (fullName.isEmpty() || email.isEmpty() || password.isEmpty()) {
@@ -43,17 +43,42 @@ public class RegisterActivity extends BaseActivity {
                 return;
             }
 
-            User user = new User();
-            user.full_name = fullName;
-            user.email = email;
-            user.password = password;
-            user.phone = phone;
-            user.address = address;
-            user.role = 0; // Customer by default
+            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                ToastUtil.showCustomToast(this, "Email không đúng định dạng");
+                return;
+            }
 
-            AppDatabase.getInstance(this).shopDao().insertUser(user);
-            ToastUtil.showCustomToast(this, "Đăng ký thành công");
-            finish();
+            if (password.length() < 6) {
+                ToastUtil.showCustomToast(this, "Mật khẩu phải có ít nhất 6 ký tự");
+                return;
+            }
+
+            if (!password.equals(confirmPassword)) {
+                ToastUtil.showCustomToast(this, "Mật khẩu xác nhận không khớp");
+                return;
+            }
+
+            new Thread(() -> {
+                User existing = AppDatabase.getInstance(RegisterActivity.this).shopDao().getUserByEmail(email);
+                if (existing != null) {
+                    runOnUiThread(() -> ToastUtil.showCustomToast(RegisterActivity.this, "Email này đã được đăng ký"));
+                    return;
+                }
+
+                User user = new User();
+                user.full_name = fullName;
+                user.email = email;
+                user.password = password;
+                user.phone = phone;
+                user.address = address;
+                user.role = 0;
+
+                AppDatabase.getInstance(RegisterActivity.this).shopDao().insertUser(user);
+                runOnUiThread(() -> {
+                    ToastUtil.showCustomToast(RegisterActivity.this, "Đăng ký thành công");
+                    finish();
+                });
+            }).start();
         });
 
         txtLogin.setOnClickListener(v -> finish());

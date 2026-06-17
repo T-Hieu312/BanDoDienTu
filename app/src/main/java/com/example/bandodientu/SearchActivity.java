@@ -1,24 +1,9 @@
 package com.example.bandodientu;
 
-import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.view.View;
-import android.widget.EditText;
-import android.widget.TextView;
-
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
-import com.example.bandodientu.adapter.ProductAdapter;
-import com.example.bandodientu.database.AppDatabase;
-import com.example.bandodientu.model.Product;
-
-import java.util.List;
-
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
@@ -27,7 +12,6 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -36,6 +20,7 @@ import com.example.bandodientu.adapter.ProductAdapter;
 import com.example.bandodientu.adapter.SearchHistoryAdapter;
 import com.example.bandodientu.database.AppDatabase;
 import com.example.bandodientu.model.Product;
+import com.example.bandodientu.util.TextNormalizer;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -52,6 +37,8 @@ public class SearchActivity extends BaseActivity {
     private ProductAdapter adapter;
     private SearchHistoryAdapter historyAdapter;
     private List<String> historyList;
+    private final Handler searchHandler = new Handler(Looper.getMainLooper());
+    private Runnable searchRunnable;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,16 +60,19 @@ public class SearchActivity extends BaseActivity {
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
 
             @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (s.toString().trim().isEmpty()) {
-                    showHistory();
-                } else {
-                    performSearch(s.toString());
-                }
-            }
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
 
             @Override
-            public void afterTextChanged(Editable s) {}
+            public void afterTextChanged(Editable s) {
+                String query = s.toString().trim();
+                if (searchRunnable != null) searchHandler.removeCallbacks(searchRunnable);
+                if (query.isEmpty()) {
+                    showHistory();
+                    return;
+                }
+                searchRunnable = () -> performSearch(query);
+                searchHandler.postDelayed(searchRunnable, 250);
+            }
         });
 
         edtSearch.setOnEditorActionListener((v, actionId, event) -> {
@@ -134,16 +124,29 @@ public class SearchActivity extends BaseActivity {
             return;
         }
 
-        List<Product> results = AppDatabase.getInstance(this).shopDao().searchProducts(query);
-        if (results == null || results.isEmpty()) {
-            rvResults.setVisibility(View.GONE);
-            txtNoResult.setVisibility(View.VISIBLE);
-        } else {
-            txtNoResult.setVisibility(View.GONE);
-            rvResults.setVisibility(View.VISIBLE);
-            adapter = new ProductAdapter(results);
-            rvResults.setLayoutManager(new GridLayoutManager(this, 2));
-            rvResults.setAdapter(adapter);
-        }
+        String normalizedQuery = TextNormalizer.normalize(query);
+
+        new Thread(() -> {
+            List<Product> allProducts = AppDatabase.getInstance(this).shopDao().getAllProducts();
+            List<Product> results = new ArrayList<>();
+            for (Product p : allProducts) {
+                boolean matchVi = TextNormalizer.normalize(p.getName()).contains(normalizedQuery);
+                boolean matchEn = p.getNameEn() != null && !p.getNameEn().isEmpty()
+                        && TextNormalizer.normalize(p.getNameEn()).contains(normalizedQuery);
+                if (matchVi || matchEn) results.add(p);
+            }
+            runOnUiThread(() -> {
+                if (results.isEmpty()) {
+                    rvResults.setVisibility(View.GONE);
+                    txtNoResult.setVisibility(View.VISIBLE);
+                } else {
+                    txtNoResult.setVisibility(View.GONE);
+                    rvResults.setVisibility(View.VISIBLE);
+                    adapter = new ProductAdapter(results);
+                    rvResults.setLayoutManager(new GridLayoutManager(this, 2));
+                    rvResults.setAdapter(adapter);
+                }
+            });
+        }).start();
     }
 }

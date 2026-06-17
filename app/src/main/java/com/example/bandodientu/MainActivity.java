@@ -1,19 +1,25 @@
 package com.example.bandodientu;
 
+import android.Manifest;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.bandodientu.fragment.AdminDashboardFragment;
 import com.example.bandodientu.fragment.AdminProductsFragment;
+import com.example.bandodientu.fragment.AdminSettingsFragment;
 import com.example.bandodientu.fragment.CartFragment;
 import com.example.bandodientu.fragment.CategoryFragment;
 import com.example.bandodientu.fragment.HomeFragment;
 import com.example.bandodientu.fragment.ProfileFragment;
 import com.example.bandodientu.fragment.WishlistFragment;
+import com.example.bandodientu.util.PushNotifHelper;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.example.bandodientu.util.LocaleHelper;
 
@@ -30,6 +36,14 @@ public class MainActivity extends BaseActivity {
         userRole = pref.getInt("role", 0);
 
         setContentView(R.layout.activity_main);
+
+        PushNotifHelper.createChannel(this);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 100);
+            }
+        }
 
         bottomNav = findViewById(R.id.bottomNav);
         bottomNav.setItemIconTintList(null); // Force icons to show original colors programmatically
@@ -65,8 +79,8 @@ public class MainActivity extends BaseActivity {
                 fragment = new ProfileFragment();
             } else if (itemId == R.id.admin_dashboard) {
                 fragment = new AdminDashboardFragment();
-            } else if (itemId == R.id.admin_products) {
-                fragment = new AdminProductsFragment();
+            } else if (itemId == R.id.admin_settings) {
+                fragment = new AdminSettingsFragment();
             }
 
             return loadFragment(fragment);

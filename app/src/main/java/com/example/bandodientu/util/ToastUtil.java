@@ -17,8 +17,9 @@ public class ToastUtil {
         TextView text = layout.findViewById(R.id.toast_text);
         text.setText(message);
 
+        int yOffset = (int) (100 * context.getResources().getDisplayMetrics().density);
         Toast toast = new Toast(context);
-        toast.setGravity(Gravity.CENTER, 0, 0);
+        toast.setGravity(Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL, 0, yOffset);
         toast.setDuration(Toast.LENGTH_SHORT);
         toast.setView(layout);
         toast.show();

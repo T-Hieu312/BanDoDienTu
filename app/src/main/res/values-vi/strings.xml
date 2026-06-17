@@ -24,6 +24,7 @@
     <!-- Home -->
     <string name="search_hint">Tìm sản phẩm…</string>
     <string name="flash_sale">🔥 Flash Sale</string>
+    <string name="flash_ends_in">Kết thúc sau</string>
     <string name="top_selling">🏆 Top Bán Chạy</string>
     <string name="see_all">Xem tất cả ></string>
     <string name="notifications">Thông báo</string>
@@ -36,12 +37,14 @@
     <string name="nav_profile">Tài khoản</string>
     <string name="nav_admin_dashboard">Dashboard</string>
     <string name="nav_admin_products">Sản phẩm</string>
+    <string name="nav_admin_settings">Cài đặt</string>
 
     <!-- Categories -->
     <string name="cat_electronics">Điện tử</string>
     <string name="cat_refrigeration">Điện lạnh</string>
     <string name="cat_appliances">Gia dụng</string>
     <string name="cat_furniture">Nội thất</string>
+    <string name="cat_phones">Điện thoại</string>
     <string name="cat_others">Sản phẩm khác</string>
     <string name="view_all_cat">Xem tất cả sản phẩm %s ></string>
     <string name="recommended">Có thể bạn thích</string>
@@ -75,6 +78,8 @@
     <string name="status_rate">Đánh giá</string>
     <string name="your_wallet_label">Ví của bạn</string>
     <string name="shopping_support">HỖ TRỢ MUA SẮM</string>
+    <string name="hotline_label">Hotline hỗ trợ</string>
+    <string name="hotline_number">0908070605</string>
     <string name="guide_online">Hướng dẫn mua online</string>
     <string name="payment_method">Phương thức thanh toán</string>
     <string name="bank_info">Thông tin chuyển khoản</string>
@@ -85,6 +90,7 @@
     <string name="change_language">Đổi ngôn ngữ</string>
     <string name="lang_confirm_title">Đổi ngôn ngữ</string>
     <string name="lang_confirm_msg">Bạn có chắc chắn muốn đổi sang Tiếng Anh và khởi động lại ứng dụng?</string>
+    <string name="lang_confirm_msg_to_vi">Bạn có chắc chắn muốn đổi sang Tiếng Việt và khởi động lại ứng dụng?</string>
     <string name="confirm_yes">Xác nhận</string>
     <string name="confirm_no">Hủy</string>
     <string name="please_sign_in_to_view_wallet">Vui lòng đăng nhập để xem ví</string>
@@ -98,6 +104,9 @@
     <string name="variants">Phiên bản:</string>
     <string name="subtotal_label">Tạm tính:</string>
     <string name="in_stock">● Còn Hàng</string>
+    <string name="out_of_stock">Hết hàng</string>
+    <string name="admin_stock_label">Tồn kho</string>
+    <string name="admin_stock_hint">Nhập số lượng tồn kho</string>
     <string name="added_to_cart">Đã thêm vào giỏ hàng thành công!</string>
     <string name="added_to_wishlist">Đã thêm vào yêu thích</string>
     <string name="removed_from_wishlist">Đã xóa khỏi yêu thích</string>
@@ -117,9 +126,12 @@
     <string name="cod_label">Thanh toán khi nhận hàng (COD)</string>
     <string name="order_summary">Tóm tắt đơn hàng</string>
     <string name="shipping_fee_label">Phí vận chuyển</string>
+    <string name="shipping_fee_value">20.000₫</string>
     <string name="order_confirm_btn">Đặt hàng • %s</string>
     <string name="order_success">Đặt hàng thành công!</string>
+    <string name="order_failed">Đặt hàng thất bại, vui lòng thử lại</string>
     <string name="input_required">Vui lòng nhập đầy đủ thông tin</string>
+    <string name="phone_invalid">Số điện thoại phải đủ 10 chữ số</string>
     <string name="order_count_format">Sản phẩm (%d)</string>
 
     <!-- Order Tracking & Detail -->
@@ -137,6 +149,8 @@
     <string name="items_total">Tổng tiền hàng</string>
     <string name="final_payment">Tổng thanh toán</string>
     <string name="cancel_order_btn">Hủy đơn hàng</string>
+    <string name="note_label">Ghi chú:</string>
+    <string name="product_count_format">%d sản phẩm</string>
     <string name="cancel_success">Đã hủy đơn hàng thành công</string>
     <string name="qty_format">Số lượng: %d</string>
 
@@ -179,6 +193,15 @@
     <string name="wallet_promo_sub">Áp dụng khi thanh toán bằng Ví của bạn</string>
     <string name="topup_maintenance">Chức năng nạp tiền đang bảo trì</string>
     <string name="no_wallet_history">Chưa có lịch sử giao dịch</string>
+    <string name="wallet_topup_hint">Nhập số tiền (VNĐ)</string>
+    <string name="wallet_topup_dialog_title">Nạp tiền vào ví</string>
+    <string name="wallet_topup_dialog_msg">Nhập số tiền bạn muốn nạp:</string>
+    <string name="wallet_enter_amount">Vui lòng nhập số tiền</string>
+    <string name="wallet_amount_positive">Số tiền phải lớn hơn 0</string>
+    <string name="wallet_invalid_amount">Số tiền không hợp lệ</string>
+    <string name="wallet_topup_success">Nạp thành công: +%,d₫</string>
+    <string name="wallet_history_error">Lỗi khi tải lịch sử.</string>
+    <string name="wallet_history_title">Lịch sử nạp tiền</string>
 
     <!-- Search -->
     <string name="search_results">Kết quả tìm kiếm</string>
@@ -190,5 +213,41 @@
     <string name="no_fav_sub">Nhấn tim trên sản phẩm để lưu vào danh sách yêu thích.</string>
     <string name="cat_count_format">%d danh mục</string>
     <string name="view_all_in_cat_format">Xem tất cả sản phẩm %s ></string>
+
+    <!-- Admin Extended -->
+    <string name="admin_order_management">Quản lý đơn hàng</string>
+    <string name="admin_product_management">Quản lý sản phẩm</string>
+    <string name="admin_revenue_page">Phân tích doanh thu</string>
+    <string name="admin_order_stats">Thống kê đơn hàng</string>
+    <string name="admin_stat_all">Tất cả</string>
+    <string name="admin_stat_pending">Chờ xác nhận</string>
+    <string name="admin_stat_shipping">Đang giao</string>
+    <string name="admin_stat_delivered">Đã giao</string>
+    <string name="admin_stat_canceled">Đã hủy</string>
+    <string name="admin_stat_total">Tổng đơn hàng</string>
+    <string name="admin_revenue_note">Chỉ tính đơn hàng đã giao thành công</string>
+    <string name="cat_label">Danh mục</string>
+    <string name="admin_orders_label">%d đơn hàng</string>
+    <string name="admin_pending_orders">Đơn hàng chờ xử lý</string>
+    <string name="admin_no_orders">Không có đơn hàng</string>
+    <string name="admin_revenue_breakdown">Chi tiết doanh thu</string>
+    <string name="admin_stat_pickup">Chờ lấy hàng</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Cập nhật đơn hàng</string>
+    <string name="notif_channel_desc">Thông báo về tình trạng đơn hàng của bạn</string>
+    <string name="notif_delivered_title">Đơn hàng đã được giao!</string>
+    <string name="notif_delivered_msg">Đơn hàng #%d của bạn đã được giao thành công. Cảm ơn bạn đã mua sắm!</string>
+    <string name="notification_empty">Chưa có thông báo</string>
+    <string name="notification_empty_sub">Bạn đã đọc hết thông báo!</string>
+    <string name="notification_mark_all_read">Đánh dấu tất cả đã đọc</string>
+    <string name="notif_order_title">Đặt hàng thành công</string>
+    <string name="notif_order_msg">Đơn hàng #%d của bạn đã được đặt thành công.</string>
+    <string name="notif_promo_title_1">🔥 Flash Sale đang diễn ra!</string>
+    <string name="notif_promo_msg_1">Giảm đến 30% cho sản phẩm điện tử được chọn. Thời gian có hạn!</string>
+    <string name="notif_promo_title_2">Sản phẩm mới</string>
+    <string name="notif_promo_msg_2">Khám phá các sản phẩm mới nhất trong danh mục Điện tử.</string>
+    <string name="notif_system_title">Chào mừng đến BanDoDienTu!</string>
+    <string name="notif_system_msg">Cảm ơn bạn đã tham gia. Mua sắm vui vẻ với những ưu đãi độc quyền.</string>
 
 </resources>

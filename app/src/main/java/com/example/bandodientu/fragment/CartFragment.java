@@ -52,16 +52,13 @@ public class CartFragment extends Fragment {
         btnCheckout = view.findViewById(R.id.btnCheckout);
 
         loadCart();
-        
-        // Handle visibility toggle based on cart status
-        updateCartVisibility(view);
 
         btnCheckout.setOnClickListener(v -> {
             if (currentOrder != null && !list.isEmpty()) {
                 Intent intent = new Intent(getActivity(), CheckoutActivity.class);
                 startActivity(intent);
             } else {
-                ToastUtil.showCustomToast(getContext(), "Giỏ hàng trống");
+                ToastUtil.showCustomToast(getContext(), getString(R.string.cart_is_empty_toast));
             }
         });
 
@@ -87,7 +84,6 @@ public class CartFragment extends Fragment {
     public void onResume() {
         super.onResume();
         loadCart();
-        updateCartVisibility(getView());
         if (getActivity() != null && getActivity().getWindow() != null) {
             Window window = getActivity().getWindow();
             window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
@@ -112,7 +108,13 @@ public class CartFragment extends Fragment {
         SharedPreferences pref = getActivity().getSharedPreferences("USER_INFO", Context.MODE_PRIVATE);
         int userId = pref.getInt("user_id", -1);
 
-        if (userId != -1) {
+        if (userId == -1) {
+            list = new ArrayList<>();
+            updateCartVisibility(getView());
+            return;
+        }
+
+        new Thread(() -> {
             currentOrder = AppDatabase.getInstance(getContext()).shopDao().getCurrentCart(userId);
             if (currentOrder != null) {
                 list = AppDatabase.getInstance(getContext()).shopDao().getOrderDetails(currentOrder.order_id);
@@ -120,11 +122,16 @@ public class CartFragment extends Fragment {
                 list = new ArrayList<>();
             }
 
-            adapter = new CartAdapter(list, this::updateTotalUI);
-            rvCart.setLayoutManager(new LinearLayoutManager(getContext()));
-            rvCart.setAdapter(adapter);
-            updateTotalUI();
-        }
+            if (getActivity() != null) {
+                getActivity().runOnUiThread(() -> {
+                    adapter = new CartAdapter(list, this::updateTotalUI);
+                    rvCart.setLayoutManager(new LinearLayoutManager(getContext()));
+                    rvCart.setAdapter(adapter);
+                    updateTotalUI();
+                    updateCartVisibility(getView());
+                });
+            }
+        }).start();
     }
 
     private void updateTotalUI() {

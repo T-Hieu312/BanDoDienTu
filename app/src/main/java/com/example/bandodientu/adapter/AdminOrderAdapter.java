@@ -1,5 +1,6 @@
 package com.example.bandodientu.adapter;
 
+import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -16,9 +17,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.bandodientu.OrderDetailActivity;
 import com.example.bandodientu.R;
 import com.example.bandodientu.database.AppDatabase;
+import com.example.bandodientu.model.Notification;
 import com.example.bandodientu.model.Order;
+import com.example.bandodientu.util.PushNotifHelper;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 public class AdminOrderAdapter extends RecyclerView.Adapter<AdminOrderAdapter.ViewHolder> {
 
@@ -96,7 +102,19 @@ public class AdminOrderAdapter extends RecyclerView.Adapter<AdminOrderAdapter.Vi
                 if (newStatus != o.status) {
                     o.status = newStatus;
                     new Thread(() -> {
-                        AppDatabase.getInstance(holder.itemView.getContext()).shopDao().updateOrder(o);
+                        Context ctx = holder.itemView.getContext();
+                        AppDatabase.getInstance(ctx).shopDao().updateOrder(o);
+                        if (newStatus == 4) {
+                            String ts = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(new Date());
+                            Notification notif = new Notification();
+                            notif.user_id = o.user_id;
+                            notif.type = "ORDER_DELIVERED";
+                            notif.extra_data = String.valueOf(o.order_id);
+                            notif.timestamp = ts;
+                            notif.is_read = 0;
+                            AppDatabase.getInstance(ctx).shopDao().insertNotification(notif);
+                            holder.itemView.post(() -> PushNotifHelper.showOrderDelivered(ctx, o.order_id));
+                        }
                         if (listener != null) holder.itemView.post(() -> listener.onAction());
                     }).start();
                 }

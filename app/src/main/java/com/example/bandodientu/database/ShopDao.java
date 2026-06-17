@@ -9,6 +9,7 @@ import com.example.bandodientu.model.Order;
 import com.example.bandodientu.model.OrderDetail;
 import com.example.bandodientu.model.Product;
 import com.example.bandodientu.model.User;
+import com.example.bandodientu.model.Notification;
 import com.example.bandodientu.model.Wishlist;
 
 import java.util.List;
@@ -49,6 +50,9 @@ public interface ShopDao {
 
     @Query("SELECT * FROM Users WHERE email = :email AND password = :password LIMIT 1")
     User login(String email, String password);
+
+    @Query("SELECT * FROM Users WHERE email = :email LIMIT 1")
+    User getUserByEmail(String email);
 
     @Insert
     void insertUser(User user);
@@ -109,4 +113,32 @@ public interface ShopDao {
 
     @Query("SELECT p.* FROM Products p INNER JOIN Wishlist w ON p.product_id = w.productId WHERE w.userId = :userId")
     List<Product> getWishlistProducts(int userId);
+
+    // === NOTIFICATIONS ===
+    @Query("SELECT * FROM Notifications WHERE user_id = :userId OR user_id = 0 ORDER BY notification_id DESC")
+    List<Notification> getNotifications(int userId);
+
+    @Query("SELECT COUNT(*) FROM Notifications WHERE (user_id = :userId OR user_id = 0) AND is_read = 0")
+    int getUnreadCount(int userId);
+
+    @Query("SELECT COUNT(*) FROM Notifications WHERE user_id = 0")
+    int getGlobalNotifCount();
+
+    @Insert
+    void insertNotification(Notification notification);
+
+    @Query("UPDATE Notifications SET is_read = 1 WHERE user_id = :userId OR user_id = 0")
+    void markAllRead(int userId);
+
+    @Query("UPDATE Notifications SET is_read = 1 WHERE notification_id = :id")
+    void markNotifRead(int id);
+
+    @Query("SELECT COUNT(*) FROM Orders WHERE status = :status")
+    int getAdminOrderCountByStatus(int status);
+
+    @Query("SELECT COUNT(*) FROM Orders WHERE status >= 1")
+    int getAdminTotalPaidOrders();
+
+    @Query("SELECT * FROM Orders WHERE status = :status ORDER BY order_id DESC")
+    List<Order> getAdminOrdersByStatus(int status);
 }

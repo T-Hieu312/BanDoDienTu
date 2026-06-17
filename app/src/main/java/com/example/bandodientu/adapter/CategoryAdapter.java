@@ -85,7 +85,7 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHo
                 if (displayName.equalsIgnoreCase("Điện lạnh")) displayName = context.getString(R.string.cat_refrigeration);
                 else if (displayName.equalsIgnoreCase("Điện tử")) displayName = context.getString(R.string.cat_electronics);
                 else if (displayName.equalsIgnoreCase("Điện gia dụng")) displayName = context.getString(R.string.cat_appliances);
-                else if (displayName.equalsIgnoreCase("Điện thoại")) displayName = context.getString(R.string.cat_others); // Mapping to others or phone
+                else if (displayName.equalsIgnoreCase("Điện thoại")) displayName = context.getString(R.string.cat_phones);
                 else if (displayName.equalsIgnoreCase("Sản phẩm khác")) displayName = context.getString(R.string.cat_others);
             }
             

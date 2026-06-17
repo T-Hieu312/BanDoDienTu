@@ -50,6 +50,8 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
         ImageView img;
         TextView name, price;
         ImageButton btnRemove;
+        View viewOutOfStock;
+        TextView txtOutOfStock;
 
         public ViewHolder(View itemView) {
             super(itemView);
@@ -57,6 +59,8 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
             name = itemView.findViewById(R.id.txtName);
             price = itemView.findViewById(R.id.txtPrice);
             btnRemove = itemView.findViewById(R.id.btnRemoveFavorite);
+            viewOutOfStock = itemView.findViewById(R.id.viewOutOfStock);
+            txtOutOfStock = itemView.findViewById(R.id.txtOutOfStock);
         }
     }
 
@@ -108,7 +112,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
                             list.remove(position);
                             notifyItemRemoved(position);
                             notifyItemRangeChanged(position, list.size());
-                            ToastUtil.showCustomToast(v.getContext(), "Đã xóa khỏi yêu thích");
+                            ToastUtil.showCustomToast(v.getContext(), v.getContext().getString(R.string.removed_from_wishlist));
                         });
                     }).start();
                 }
@@ -125,6 +129,17 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
                 .placeholder(android.R.drawable.ic_menu_gallery)
                 .error(android.R.drawable.ic_menu_report_image)
                 .into(holder.img);
+
+        if (p.getStock() == 0) {
+            if (holder.viewOutOfStock != null) holder.viewOutOfStock.setVisibility(View.VISIBLE);
+            if (holder.txtOutOfStock != null) {
+                holder.txtOutOfStock.setText(holder.itemView.getContext().getString(R.string.out_of_stock));
+                holder.txtOutOfStock.setVisibility(View.VISIBLE);
+            }
+        } else {
+            if (holder.viewOutOfStock != null) holder.viewOutOfStock.setVisibility(View.GONE);
+            if (holder.txtOutOfStock != null) holder.txtOutOfStock.setVisibility(View.GONE);
+        }
 
         holder.itemView.setOnClickListener(v -> {
             if (isAdminMode) {

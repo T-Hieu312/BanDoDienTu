@@ -5,7 +5,7 @@
         android:icon="@drawable/dashboardadmin"
         android:title="@string/nav_admin_dashboard" />
     <item
-        android:id="@+id/admin_products"
-        android:icon="@drawable/productadmin"
-        android:title="@string/nav_admin_products" />
+        android:id="@+id/admin_settings"
+        android:icon="@android:drawable/ic_menu_manage"
+        android:title="@string/nav_admin_settings" />
 </menu>

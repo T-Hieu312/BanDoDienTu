@@ -3,6 +3,7 @@ package com.example.bandodientu.fragment;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -45,6 +46,8 @@ public class ProfileFragment extends Fragment {
         setupClickListeners(view);
 
         view.findViewById(R.id.btnChangeLanguage).setOnClickListener(v -> toggleLanguage());
+        view.findViewById(R.id.btnHotline).setOnClickListener(v ->
+            startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:0908070605"))));
 
         return view;
     }
@@ -159,10 +162,13 @@ public class ProfileFragment extends Fragment {
     private void toggleLanguage() {
         String currentLang = LocaleHelper.getLanguage(getContext());
         String targetLang = currentLang.equals("vi") ? "en" : "vi";
+        String message = "vi".equals(targetLang)
+                ? getString(R.string.lang_confirm_msg_to_vi)
+                : getString(R.string.lang_confirm_msg);
 
         new androidx.appcompat.app.AlertDialog.Builder(getContext())
                 .setTitle(getString(R.string.lang_confirm_title))
-                .setMessage(getString(R.string.lang_confirm_msg))
+                .setMessage(message)
                 .setPositiveButton(getString(R.string.confirm_yes), (dialog, which) -> {
                     LocaleHelper.setLocale(getContext(), targetLang);
                     Intent intent = new Intent(getActivity(), com.example.bandodientu.MainActivity.class);

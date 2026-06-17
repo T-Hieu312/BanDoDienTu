@@ -53,6 +53,14 @@ public class ProductDetailActivity extends BaseActivity {
                 runOnUiThread(() -> {
                     displayProductDetails();
                     updateWishlistIcon();
+                    if (currentProduct.getStock() == 0) {
+                        btnAddToCart.setEnabled(false);
+                        btnBuyNow.setEnabled(false);
+                        btnAddToCart.setAlpha(0.4f);
+                        btnBuyNow.setAlpha(0.4f);
+                        btnAddToCart.setText(getString(R.string.out_of_stock));
+                        btnBuyNow.setText(getString(R.string.out_of_stock));
+                    }
                 });
             }
         }).start();

@@ -4,15 +4,14 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.widget.EditText;
-import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.bandodientu.adapter.ProductAdapter;
 import com.example.bandodientu.database.AppDatabase;
 import com.example.bandodientu.model.Product;
+import com.example.bandodientu.util.TextNormalizer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,26 +34,24 @@ public class CategoryProductsActivity extends BaseActivity {
         edtSearch.setHint(title != null ? "Tìm trong " + title : "Tìm kiếm...");
 
         rvProducts = findViewById(R.id.rvProducts);
-        
-        if (categoryId == -1) {
-            fullList = AppDatabase.getInstance(this).shopDao().getAllProducts();
-        } else {
-            fullList = AppDatabase.getInstance(this).shopDao().getProductsByCategory(categoryId);
-        }
 
-        updateList(fullList);
+        new Thread(() -> {
+            List<Product> products;
+            if (categoryId == -1) {
+                products = AppDatabase.getInstance(this).shopDao().getAllProducts();
+            } else {
+                products = AppDatabase.getInstance(this).shopDao().getProductsByCategory(categoryId);
+            }
+            fullList = products;
+            runOnUiThread(() -> updateList(fullList));
+        }).start();
 
         edtSearch.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 filterProducts(s.toString());
             }
-
-            @Override
-            public void afterTextChanged(Editable s) {}
+            @Override public void afterTextChanged(Editable s) {}
         });
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
@@ -65,12 +62,13 @@ public class CategoryProductsActivity extends BaseActivity {
             updateList(fullList);
             return;
         }
-        
+        String normalizedQuery = TextNormalizer.normalize(query);
         List<Product> filtered = new ArrayList<>();
         for (Product p : fullList) {
-            if (p.getName().toLowerCase().contains(query.toLowerCase())) {
-                filtered.add(p);
-            }
+            boolean matchVi = TextNormalizer.normalize(p.getName()).contains(normalizedQuery);
+            boolean matchEn = p.getNameEn() != null && !p.getNameEn().isEmpty()
+                    && TextNormalizer.normalize(p.getNameEn()).contains(normalizedQuery);
+            if (matchVi || matchEn) filtered.add(p);
         }
         updateList(filtered);
     }

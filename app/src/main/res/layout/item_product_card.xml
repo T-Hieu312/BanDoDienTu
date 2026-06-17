@@ -46,6 +46,25 @@
                 android:paddingVertical="2dp"
                 android:layout_alignParentTop="true"
                 android:layout_alignParentStart="true"/>
+
+            <View
+                android:id="@+id/viewOutOfStock"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#99000000"
+                android:visibility="gone"/>
+
+            <TextView
+                android:id="@+id/txtOutOfStock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:background="#CC000000"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:padding="6dp"
+                android:visibility="gone"/>
         </RelativeLayout>
 
         <TextView

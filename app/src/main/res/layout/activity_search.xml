@@ -29,7 +29,7 @@
             android:layout_height="wrap_content"
             android:layout_toEndOf="@id/btnBack"
             android:layout_marginStart="10dp"
-            android:hint="Tìm kiếm sản phẩm..."
+            android:hint="@string/search_hint"
             android:background="@drawable/bg_search"
             android:paddingHorizontal="15dp"
             android:paddingVertical="10dp"
@@ -48,7 +48,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Lịch sử tìm kiếm"
+            android:text="@string/search_history"
             android:textStyle="bold"
             android:textColor="#333333"/>
         <androidx.recyclerview.widget.RecyclerView
@@ -69,7 +69,7 @@
         android:id="@+id/txtNoResult"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Không tìm thấy sản phẩm"
+        android:text="@string/no_search_results"
         android:gravity="center"
         android:layout_marginTop="100dp"
         android:textColor="#999999"

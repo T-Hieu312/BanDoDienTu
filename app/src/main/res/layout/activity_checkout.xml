@@ -9,7 +9,7 @@
         android:id="@+id/layoutHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FFFFFF"
+        android:background="#003399"
         android:paddingTop="60dp"
         android:paddingBottom="15dp"
         android:paddingHorizontal="15dp">
@@ -20,7 +20,7 @@
             android:layout_height="40dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:src="@android:drawable/ic_menu_revert"
-            app:tint="#333333" />
+            app:tint="#FFFFFF" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -28,12 +28,12 @@
             android:layout_centerHorizontal="true"
             android:layout_marginTop="10dp"
             android:text="@string/checkout_header"
-            android:textColor="#333333"
-            android:textSize="18sp"
+            android:textColor="#FFFFFF"
+            android:textSize="23sp"
             android:textStyle="bold" />
     </RelativeLayout>
 
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/layoutHeader"
@@ -102,7 +102,7 @@
                     android:layout_marginTop="10dp"
                     android:hint="@string/address_input_hint"
                     android:padding="10dp"
-                    android:background="@android:drawable/editbox_background"
+                    android:background="@drawable/bg_edittext_normal"
                     android:textSize="14sp"
                     android:inputType="textPostalAddress"
                     android:importantForAutofill="no"/>
@@ -114,7 +114,7 @@
                     android:layout_marginTop="15dp"
                     android:hint="@string/order_note_hint"
                     android:padding="10dp"
-                    android:background="@android:drawable/editbox_background"
+                    android:background="@drawable/bg_edittext_normal"
                     android:minLines="2"
                     android:gravity="top"
                     android:textSize="14sp"
@@ -148,7 +148,7 @@
                     android:drawableStart="@android:drawable/ic_menu_myplaces"
                     android:drawablePadding="15dp"
                     android:textColor="#333333"
-                    android:background="@android:drawable/editbox_background"
+                    android:background="@drawable/bg_edittext_normal"
                     android:padding="10dp"
                     android:textSize="14sp"
                     android:inputType="textPersonName"
@@ -163,7 +163,7 @@
                     android:drawableStart="@android:drawable/ic_menu_call"
                     android:drawablePadding="15dp"
                     android:textColor="#333333"
-                    android:background="@android:drawable/editbox_background"
+                    android:background="@drawable/bg_edittext_normal"
                     android:padding="10dp"
                     android:textSize="14sp"
                     android:inputType="phone"
@@ -306,7 +306,7 @@
             <View android:layout_width="match_parent" android:layout_height="50dp" />
 
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 
     <Button
         android:id="@+id/btnOrderNow"
@@ -316,8 +316,10 @@
         android:layout_margin="15dp"
         android:text="Đặt hàng • 2.990.000₫"
         android:textColor="#FFFFFF"
-        android:backgroundTint="#CC0000"
         android:textStyle="bold"
-        app:cornerRadius="25dp" />
+        android:textSize="15sp"
+        android:background="@drawable/bg_btn_order"
+        android:backgroundTint="@null"
+        app:cornerRadius="0dp" />
 
 </RelativeLayout>

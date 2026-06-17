@@ -3,7 +3,6 @@ package com.example.bandodientu;
 import android.content.Intent;
 import android.os.Bundle;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -13,7 +12,7 @@ import com.example.bandodientu.model.Product;
 
 import java.util.List;
 
-public class AdminProductsActivity extends AppCompatActivity {
+public class AdminProductsActivity extends BaseActivity {
 
     private RecyclerView rvProducts;
     private ProductAdapter adapter;
@@ -39,10 +38,14 @@ public class AdminProductsActivity extends AppCompatActivity {
     }
 
     private void loadProducts() {
-        List<Product> products = AppDatabase.getInstance(this).shopDao().getAllProducts();
-        adapter = new ProductAdapter(products);
-        adapter.setAdminMode(true); // Enable edit mode for admin
-        rvProducts.setLayoutManager(new LinearLayoutManager(this));
-        rvProducts.setAdapter(adapter);
+        new Thread(() -> {
+            List<Product> products = AppDatabase.getInstance(this).shopDao().getAllProducts();
+            runOnUiThread(() -> {
+                adapter = new ProductAdapter(products);
+                adapter.setAdminMode(true);
+                rvProducts.setLayoutManager(new LinearLayoutManager(this));
+                rvProducts.setAdapter(adapter);
+            });
+        }).start();
     }
 }
